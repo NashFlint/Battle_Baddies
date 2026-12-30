@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ability_slot.tscn" id="2_slot"]
+
+[sub_resource type="StyleBoxFlat" id="icon_circle"]
+bg_color = Color(0.2, 0.45, 0.85, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1, 0.1, 0.1, 1)
+corner_radius_top_left = 55
+corner_radius_top_right = 55
+corner_radius_bottom_right = 55
+corner_radius_bottom_left = 55
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="health_background"]
+bg_color = Color(0.1, 0.1, 0.1, 1)
+
+[sub_resource type="StyleBoxFlat" id="health_fill"]
+bg_color = Color(0.25, 0.65, 0.3, 1)
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Layout" type="HBoxContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -267.0
+offset_top = -130.0
+offset_right = 267.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="PlayerIcon" type="Panel" parent="Layout"]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("icon_circle")
+
+[node name="Right" type="VBoxContainer" parent="Layout"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Slots" type="HBoxContainer" parent="Layout/Right"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 28
+
+[node name="BasicSlot" parent="Layout/Right/Slots" instance=ExtResource("2_slot")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="StrongSlot" parent="Layout/Right/Slots" instance=ExtResource("2_slot")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MovementSlot" parent="Layout/Right/Slots" instance=ExtResource("2_slot")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="Layout/Right"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 36)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("health_background")
+theme_override_styles/fill = SubResource("health_fill")
+step = 0.01
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="Layout/Right/HealthBar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1

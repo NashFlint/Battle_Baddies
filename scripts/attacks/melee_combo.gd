@@ -20,6 +20,7 @@ var step := 0
 var _timer := 0.0
 var _clock := 0.0
 var _requested_until := -1.0
+var _delay_total := 0.0
 
 @onready var _area_display: AttackAreaDisplay = $AreaDisplay
 
@@ -42,12 +43,23 @@ func cancel() -> void:
 		State.RECOVERY:
 			var was_final := step == swings.size() - 1
 			step = 0
-			_enter(State.END_DELAY, _timer + (end_delay if was_final else 0.0))
+			_start_end_delay(_timer + (end_delay if was_final else 0.0))
 
 
 func get_move_multiplier() -> float:
-	var swinging := state == State.WINDUP or state == State.RECOVERY
-	return move_multiplier if swinging else 1.0
+	return move_multiplier if is_active() else 1.0
+
+
+func is_active() -> bool:
+	return state == State.WINDUP or state == State.RECOVERY
+
+
+func get_cooldown_left() -> float:
+	return maxf(_timer, 0.0) if state == State.END_DELAY else 0.0
+
+
+func get_cooldown_total() -> float:
+	return _delay_total
 
 
 func _physics_process(delta: float) -> void:
@@ -79,6 +91,11 @@ func _enter(new_state: State, duration: float) -> void:
 	_timer = duration
 
 
+func _start_end_delay(duration: float) -> void:
+	_delay_total = duration
+	_enter(State.END_DELAY, duration)
+
+
 func _start_swing() -> void:
 	_requested_until = -1.0
 	_enter(State.WINDUP, swings[step].windup)
@@ -89,7 +106,7 @@ func _finish_swing() -> void:
 	step += 1
 	if step >= swings.size():
 		step = 0
-		_enter(State.END_DELAY, end_delay)
+		_start_end_delay(end_delay)
 	else:
 		_enter(State.READY, combo_window)
 

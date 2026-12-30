@@ -11,9 +11,9 @@ extends CharacterBody3D
 var _active_ability: Ability = null
 var _active_action: StringName
 
-@onready var _basic_attack: BasicAttack = $BasicAttack
+@onready var basic_attack: BasicAttack = $BasicAttack
 ## Which input action uses which ability.
-@onready var _abilities: Dictionary[StringName, Ability] = {
+@onready var abilities: Dictionary[StringName, Ability] = {
 	&"strong_attack": $StrongAttack,
 	&"movement_ability": $MovementAbility,
 }
@@ -43,10 +43,10 @@ func _handle_ability_input(aim_point: Vector3) -> void:
 			_active_ability.release()
 		return
 
-	for action in _abilities:
-		var ability := _abilities[action]
+	for action in abilities:
+		var ability := abilities[action]
 		if Input.is_action_just_pressed(action) and ability.is_off_cooldown():
-			_basic_attack.cancel()
+			basic_attack.cancel()
 			_active_ability = ability
 			_active_action = action
 			ability.aim_point = aim_point
@@ -57,16 +57,16 @@ func _handle_ability_input(aim_point: Vector3) -> void:
 ## Clicking attacks once. Holding the button keeps attacking.
 func _handle_attack_input() -> void:
 	if Input.is_action_just_pressed("basic_attack"):
-		_basic_attack.request(attack_click_memory)
+		basic_attack.request(attack_click_memory)
 	elif Input.is_action_pressed("basic_attack"):
-		_basic_attack.request()
+		basic_attack.request()
 
 
 ## Full speed or full stop, with no acceleration. Attacks can lower the speed.
 func _move(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var direction := _screen_to_world_direction(input)
-	var speed := move_speed * _basic_attack.get_move_multiplier()
+	var speed := move_speed * basic_attack.get_move_multiplier()
 	if _active_ability:
 		speed *= _active_ability.get_move_multiplier()
 	velocity.x = direction.x * speed

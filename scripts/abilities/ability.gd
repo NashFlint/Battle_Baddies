@@ -21,6 +21,14 @@ func is_off_cooldown() -> bool:
 	return cooldown_left <= 0.0
 
 
+func get_cooldown_left() -> float:
+	return cooldown_left
+
+
+func get_cooldown_total() -> float:
+	return cooldown
+
+
 ## Starts aiming.
 func press() -> void:
 	pass
