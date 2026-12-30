@@ -12,4 +12,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("main_menu"):
 		get_viewport().set_input_as_handled()
 		get_tree().paused = false
+		if NetworkSession.instance:
+			NetworkSession.instance.leave()
 		get_tree().change_scene_to_file(menu_scene)

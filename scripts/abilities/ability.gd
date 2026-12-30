@@ -10,10 +10,38 @@ var cooldown_left := 0.0
 ## The point on the ground being aimed at. Set by the user of the ability.
 var aim_point := Vector3.ZERO
 
+## How many numbers get_state() returns.
+var state_size := 0
+
 @onready var user: CharacterBody3D = owner
 
 
 func _physics_process(delta: float) -> void:
+	tick(delta)
+
+
+## Everything needed to continue from this exact moment, as plain numbers.
+func get_state() -> PackedFloat32Array:
+	return PackedFloat32Array()
+
+
+func set_state(_values: PackedFloat32Array) -> void:
+	pass
+
+
+## Like set_state(), but also shows and plays whatever happened since the last one.
+func show_state(values: PackedFloat32Array) -> void:
+	set_state(values)
+
+
+## Makes the area on the ground match the current state.
+func refresh_display() -> void:
+	pass
+
+
+## Moves the ability forward in time. Players call this themselves, so that every
+## part of them moves forward in a fixed order.
+func tick(delta: float) -> void:
 	cooldown_left = maxf(cooldown_left - delta, 0.0)
 
 

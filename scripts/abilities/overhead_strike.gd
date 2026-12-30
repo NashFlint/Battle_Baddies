@@ -26,11 +26,51 @@ var state := State.IDLE
 
 var _charge := 0.0
 var _strike_left := 0.0
+## How many charges have started and hit so far.
+var _started := 0
+var _hits := 0
 
 @onready var _area_display: AttackAreaDisplay = $AreaDisplay
 
 
-func _physics_process(delta: float) -> void:
+func _init() -> void:
+	state_size = 6
+
+
+func get_state() -> PackedFloat32Array:
+	return [state, _charge, _strike_left, cooldown_left, _started, _hits]
+
+
+func set_state(values: PackedFloat32Array) -> void:
+	state = int(values[0]) as State
+	_charge = values[1]
+	_strike_left = values[2]
+	cooldown_left = values[3]
+	_started = int(values[4])
+	_hits = int(values[5])
+
+
+func show_state(values: PackedFloat32Array) -> void:
+	var started_before := _started
+	var hits_before := _hits
+	set_state(values)
+	if _hits != hits_before:
+		_show_hit()
+	if _started != started_before and state == State.CHARGING:
+		GameSound.play_at(user, global_position, charge_sound)
+	refresh_display()
+
+
+func refresh_display() -> void:
+	if state != State.CHARGING:
+		_area_display.stop_marking()
+		return
+	if not _area_display.is_marking():
+		_show_area()
+	_area_display.set_fill(_charge / charge_time)
+
+
+func tick(delta: float) -> void:
 	super(delta)
 	match state:
 		State.CHARGING:
@@ -47,8 +87,8 @@ func _physics_process(delta: float) -> void:
 func press() -> void:
 	state = State.CHARGING
 	_charge = 0.0
-	_area_display.color = area_color
-	_area_display.show_rectangle(length, width)
+	_started += 1
+	_show_area()
 	GameSound.play_at(user, global_position, charge_sound)
 
 
@@ -81,12 +121,19 @@ func _strike() -> void:
 	state = State.STRIKING
 	_strike_left = strike_time
 	cooldown_left = cooldown
-	_area_display.flash()
-	AttackEffect.slam_line(user, user.global_transform, length, width, area_color)
-	GameSound.play_at(user, global_position, hit_sound)
-
-	var box := BoxShape3D.new()
-	box.size = Vector3(width, 2.0, length)
-	var center := global_transform.translated_local(Vector3(0, 0, -length / 2.0))
-	for target in AttackQuery.find_characters(user, box, center):
+	_hits += 1
+	_show_hit()
+	for target in AttackQuery.find_in_rectangle(user, global_transform, length, width):
 		AttackQuery.damage(target, damage)
+
+
+func _show_area() -> void:
+	_area_display.color = area_color
+	_area_display.show_rectangle(length, width)
+
+
+func _show_hit() -> void:
+	_area_display.flash()
+	GameSound.play_at(user, global_position, hit_sound)
+	if not Replay.active:
+		AttackEffect.slam_line(user, user.global_transform, length, width, area_color)

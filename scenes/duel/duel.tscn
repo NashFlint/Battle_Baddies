@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/duel/duel.gd" id="duel"]
+[ext_resource type="Script" path="res://scenes/duel/duel_display.gd" id="display"]
+[ext_resource type="Script" path="res://scenes/ui/return_to_menu.gd" id="menu"]
+[ext_resource type="PackedScene" path="res://scenes/arena/arena.tscn" id="arena"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="camera"]
+[ext_resource type="PackedScene" path="res://scenes/audio/soundtrack.tscn" id="soundtrack"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/overhead_health_bar.tscn" id="bar"]
+[ext_resource type="AudioStream" path="res://assets/audio/blade_hit.tres" id="hit"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/victory.ogg" id="victory"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/defeat.ogg" id="defeat"]
+[ext_resource type="Theme" path="res://assets/ui/celestial/menu_theme.tres" id="theme"]
+
+[node name="Duel" type="Node3D"]
+script = ExtResource("duel")
+opponent_hurt_sound = ExtResource("hit")
+opponent_health_bar = ExtResource("bar")
+hud_scene = ExtResource("hud")
+victory_music = ExtResource("victory")
+defeat_music = ExtResource("defeat")
+
+[node name="Arena" parent="." instance=ExtResource("arena")]
+
+[node name="HostStart" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="GuestStart" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -5)
+
+[node name="CameraRig" parent="." instance=ExtResource("camera")]
+
+[node name="Soundtrack" parent="." instance=ExtResource("soundtrack")]
+
+[node name="ReturnToMenu" type="Node" parent="."]
+script = ExtResource("menu")
+
+[node name="Display" type="CanvasLayer" parent="." node_paths=PackedStringArray("duel")]
+script = ExtResource("display")
+duel = NodePath("..")
+
+[node name="Layout" type="Control" parent="Display"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Score" type="Label" parent="Display/Layout"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 14.0
+offset_bottom = 54.0
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="Ping" type="Label" parent="Display/Layout"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
+
+[node name="Message" type="Label" parent="Display/Layout"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 0.2
+anchor_right = 1.0
+anchor_bottom = 0.5
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+vertical_alignment = 1

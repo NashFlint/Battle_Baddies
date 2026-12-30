@@ -17,7 +17,7 @@
 radius = 0.5
 height = 2.0
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" groups=["characters"]]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_player")
@@ -55,6 +55,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 charge_sound = ExtResource("snd_strike_charge")
 hit_sound = ExtResource("snd_slam")
 
-[node name="MovementAbility" parent="." node_paths=PackedStringArray("visual", "user_collision") instance=ExtResource("5_leap")]
+[node name="MovementAbility" parent="." node_paths=PackedStringArray("visual") instance=ExtResource("5_leap")]
 visual = NodePath("../Visual")
-user_collision = NodePath("../Collision")

@@ -34,12 +34,16 @@ func _physics_process(delta: float) -> void:
 
 ## Shows a wedge. Use 360 degrees for a full circle.
 func show_arc(radius: float, degrees: float) -> void:
+	if Replay.active:
+		return
 	_plane.size = Vector2.ONE * (radius + MARGIN) * 2.0
 	_plane.center_offset = Vector3.ZERO
 	_show_shape(Shape.WEDGE, Vector2(radius, deg_to_rad(degrees) / 2.0))
 
 
 func show_rectangle(length: float, width: float) -> void:
+	if Replay.active:
+		return
 	_plane.size = Vector2(width, length) + Vector2.ONE * MARGIN * 2.0
 	_plane.center_offset = Vector3(0, 0, -length / 2.0)
 	_show_shape(Shape.RECTANGLE, Vector2(width, length))
@@ -52,8 +56,21 @@ func set_fill(amount: float) -> void:
 
 ## Lights the area up briefly as the attack hits, then hides it.
 func flash(duration: float = 0.1) -> void:
+	if Replay.active:
+		return
 	_material.set_shader_parameter(&"hit", 1.0)
 	_flash_left = duration
+
+
+## True while the area marks an attack that hasn't hit yet.
+func is_marking() -> bool:
+	return visible and _flash_left <= 0.0
+
+
+## Hides the area, unless it is lighting up because the attack just hit.
+func stop_marking() -> void:
+	if is_marking():
+		hide()
 
 
 func _show_shape(shape: Shape, size: Vector2) -> void:

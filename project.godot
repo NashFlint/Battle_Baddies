@@ -14,6 +14,10 @@ config/name="Battle Baddies"
 run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
+[autoload]
+
+Network="*res://scripts/net/network_session.gd"
+
 [display]
 
 window/stretch/mode="canvas_items"

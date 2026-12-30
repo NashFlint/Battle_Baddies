@@ -32,7 +32,7 @@ var _trail: AttackEffect
 @onready var _area_display: AttackAreaDisplay = $AreaDisplay
 
 
-func _physics_process(delta: float) -> void:
+func tick(delta: float) -> void:
 	super(delta)
 	_timer -= delta
 	var time_up := _timer < delta / 2.0
@@ -91,10 +91,8 @@ func _rush(delta: float) -> void:
 	var forward := -user.global_basis.z
 
 	# Check the space about to be entered, so the user stops without overlapping.
-	var box := BoxShape3D.new()
-	box.size = Vector3(width, 2.0, _get_front() + step)
-	var center := user.global_transform.translated_local(Vector3(0, 1, -box.size.z / 2.0))
-	var targets := AttackQuery.find_characters(user, box, center)
+	var reach := _get_front() + step
+	var targets := AttackQuery.find_in_rectangle(user, user.global_transform, reach, width)
 	for target in targets:
 		AttackQuery.damage(target, damage)
 	if not targets.is_empty():

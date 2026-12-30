@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/character_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/portraits/full_body.png" id="2_full"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/portraits/hud_icon.png" id="3_icon"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_scene"]
+
+[resource]
+script = ExtResource("1_data")
+display_name = "Character 1"
+full_portrait = ExtResource("2_full")
+icon = ExtResource("3_icon")
+scene = ExtResource("4_scene")

@@ -10,7 +10,7 @@ const PANNING := 0.6
 
 ## Plays a sound at a place in the arena. Does nothing if there is no sound.
 static func play_at(source: Node, position: Vector3, stream: AudioStream) -> void:
-	if stream == null:
+	if stream == null or Replay.active:
 		return
 	var player := AudioStreamPlayer3D.new()
 	player.unit_size = NORMAL_DISTANCE
@@ -24,7 +24,7 @@ static func play_at(source: Node, position: Vector3, stream: AudioStream) -> voi
 
 ## Plays a sound that isn't in the arena, such as an interface sound.
 static func play_flat(source: Node, stream: AudioStream, bus: StringName) -> void:
-	if stream == null:
+	if stream == null or Replay.active:
 		return
 	var player := AudioStreamPlayer.new()
 	_start(player, stream, bus, source)

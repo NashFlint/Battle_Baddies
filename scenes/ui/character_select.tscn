@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/character_select.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_background.tscn" id="2_background"]
+[ext_resource type="Theme" path="res://assets/ui/celestial/menu_theme.tres" id="3_theme"]
+
+[node name="CharacterSelect" type="Node"]
+script = ExtResource("1_script")
+
+[node name="Background" parent="." instance=ExtResource("2_background")]
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Center" type="CenterContainer" parent="Interface"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("3_theme")
+
+[node name="Layout" type="VBoxContainer" parent="Interface/Center"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Interface/Center/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Choose your character"
+theme_override_colors/font_color = Color(1, 0.902, 0.62, 1)
+horizontal_alignment = 1
+
+[node name="Sides" type="HBoxContainer" parent="Interface/Center/Layout"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 40
+
+[node name="OwnSide" type="VBoxContainer" parent="Interface/Center/Layout/Sides"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Interface/Center/Layout/Sides/OwnSide"]
+layout_mode = 2
+text = "You"
+theme_override_colors/font_color = Color(1, 0.902, 0.62, 1)
+horizontal_alignment = 1
+
+[node name="OwnPortrait" type="TextureRect" parent="Interface/Center/Layout/Sides/OwnSide"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(230, 330)
+mouse_filter = 2
+texture_filter = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OwnName" type="Label" parent="Interface/Center/Layout/Sides/OwnSide"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="OwnReady" type="Label" parent="Interface/Center/Layout/Sides/OwnSide"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 28)
+theme_override_colors/font_color = Color(0.498, 0.969, 0.918, 1)
+horizontal_alignment = 1
+
+[node name="Characters" type="HBoxContainer" parent="Interface/Center/Layout/Sides"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(220, 0)
+size_flags_vertical = 4
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="OpponentSide" type="VBoxContainer" parent="Interface/Center/Layout/Sides"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Interface/Center/Layout/Sides/OpponentSide"]
+layout_mode = 2
+text = "Opponent"
+theme_override_colors/font_color = Color(1, 0.902, 0.62, 1)
+horizontal_alignment = 1
+
+[node name="OpponentPortrait" type="TextureRect" parent="Interface/Center/Layout/Sides/OpponentSide"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(230, 330)
+mouse_filter = 2
+texture_filter = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OpponentName" type="Label" parent="Interface/Center/Layout/Sides/OpponentSide"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="OpponentReady" type="Label" parent="Interface/Center/Layout/Sides/OpponentSide"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 28)
+theme_override_colors/font_color = Color(0.498, 0.969, 0.918, 1)
+horizontal_alignment = 1
+
+[node name="Status" type="Label" parent="Interface/Center/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Interface/Center/Layout"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="BackButton" type="Button" parent="Interface/Center/Layout/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(220, 58)
+text = "Back"
+
+[node name="StartButton" type="Button" parent="Interface/Center/Layout/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(220, 58)
+text = "Ready"
+

@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/duel_lobby.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menu_background.tscn" id="2_background"]
+[ext_resource type="Theme" path="res://assets/ui/celestial/menu_theme.tres" id="3_theme"]
+
+[node name="DuelLobby" type="Node"]
+script = ExtResource("1_script")
+
+[node name="Background" parent="." instance=ExtResource("2_background")]
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Center" type="CenterContainer" parent="Interface"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("3_theme")
+
+[node name="Layout" type="VBoxContainer" parent="Interface/Center"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Interface/Center/Layout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "PVP Duel"
+theme_override_colors/font_color = Color(1, 0.902, 0.62, 1)
+horizontal_alignment = 1
+
+[node name="HostButton" type="Button" parent="Interface/Center/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Host"
+custom_minimum_size = Vector2(340, 62)
+size_flags_horizontal = 4
+
+[node name="Join" type="HBoxContainer" parent="Interface/Center/Layout"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+
+[node name="Address" type="LineEdit" parent="Interface/Center/Layout/Join"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(320, 62)
+placeholder_text = "Host's IP address"
+max_length = 253
+
+[node name="JoinButton" type="Button" parent="Interface/Center/Layout/Join"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(150, 62)
+text = "Join"
+
+[node name="BackButton" type="Button" parent="Interface/Center/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+custom_minimum_size = Vector2(340, 62)
+size_flags_horizontal = 4
+
+[node name="Status" type="Label" parent="Interface/Center/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(700, 60)
+horizontal_alignment = 1
+

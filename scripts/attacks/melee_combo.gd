@@ -24,8 +24,46 @@ var _timer := 0.0
 var _clock := 0.0
 var _requested_until := -1.0
 var _delay_total := 0.0
+## How many swings have started and hit so far.
+var _started := 0
+var _hits := 0
 
 @onready var _area_display: AttackAreaDisplay = $AreaDisplay
+
+
+func _init() -> void:
+	state_size = 7
+
+
+func get_state() -> PackedFloat32Array:
+	var request_left := maxf(_requested_until - _clock, -1.0)
+	return [state, step, _timer, request_left, _delay_total, _started, _hits]
+
+
+func set_state(values: PackedFloat32Array) -> void:
+	state = int(values[0]) as State
+	step = clampi(int(values[1]), 0, swings.size() - 1)
+	_timer = values[2]
+	_clock = 0.0
+	_requested_until = values[3]
+	_delay_total = values[4]
+	_started = int(values[5])
+	_hits = int(values[6])
+
+
+func show_state(values: PackedFloat32Array) -> void:
+	var hits_before := _hits
+	set_state(values)
+	if _hits != hits_before:
+		_show_hit()
+	refresh_display()
+
+
+func refresh_display() -> void:
+	if state != State.WINDUP:
+		_area_display.stop_marking()
+	elif not _area_display.is_marking():
+		_show_start()
 
 
 func request(remember_for: float = 0.0) -> void:
@@ -76,7 +114,7 @@ func get_cooldown_total() -> float:
 	return _delay_total
 
 
-func _physics_process(delta: float) -> void:
+func tick(delta: float) -> void:
 	_timer -= delta
 	# Ends on the nearest physics tick, so swings do not run a tick too long.
 	var time_up := _timer < delta / 2.0
@@ -113,7 +151,8 @@ func _start_end_delay(duration: float) -> void:
 func _start_swing() -> void:
 	_requested_until = -1.0
 	_enter(State.WINDUP, swings[step].windup)
-	_area_display.show_arc(swings[step].reach, swings[step].arc)
+	_started += 1
+	_show_start()
 
 
 func _finish_swing() -> void:
@@ -128,22 +167,30 @@ func _finish_swing() -> void:
 ## Damages every character inside the swing's reach and arc.
 func _hit() -> void:
 	var swing := swings[step]
-	_area_display.flash()
-	_show_slice(swing)
-	GameSound.play_at(owner, global_position, swing.sound)
+	_hits += 1
+	_show_hit()
 
-	var sphere := SphereShape3D.new()
-	sphere.radius = swing.reach
-	var center := Transform3D(Basis.IDENTITY, global_position)
 	var forward := -global_basis.z
-	for target in AttackQuery.find_characters(owner, sphere, center):
+	for target in AttackQuery.find_in_circle(owner, global_position, swing.reach):
 		var to_target := target.global_position - global_position
 		to_target.y = 0.0
 		if rad_to_deg(forward.angle_to(to_target)) <= swing.arc / 2.0:
 			AttackQuery.damage(target, swing.damage)
 
 
+func _show_start() -> void:
+	_area_display.show_arc(swings[step].reach, swings[step].arc)
+
+
+func _show_hit() -> void:
+	_area_display.flash()
+	_show_slice(swings[step])
+	GameSound.play_at(owner, global_position, swings[step].sound)
+
+
 func _show_slice(swing: MeleeSwing) -> void:
+	if Replay.active:
+		return
 	var at := Transform3D(global_basis, owner.global_position + Vector3.UP * slice_height)
 	var direction := 1.0 if swing.right_to_left else -1.0
 	AttackEffect.slice(

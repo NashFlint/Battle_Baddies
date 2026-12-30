@@ -31,7 +31,7 @@ height = 2.0
 material = SubResource("marker_material")
 size = Vector3(0.2, 0.2, 0.5)
 
-[node name="Enemy" type="CharacterBody3D"]
+[node name="Enemy" type="CharacterBody3D" groups=["characters"]]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_enemy")

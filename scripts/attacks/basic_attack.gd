@@ -4,6 +4,39 @@ extends Node3D
 ## Attacks aim along the direction this node faces.
 
 
+## How many numbers get_state() returns.
+var state_size := 0
+
+
+func _physics_process(delta: float) -> void:
+	tick(delta)
+
+
+## Moves the attack forward in time. Players call this themselves, so that every
+## part of them moves forward in a fixed order.
+func tick(_delta: float) -> void:
+	pass
+
+
+## Everything needed to continue from this exact moment, as plain numbers.
+func get_state() -> PackedFloat32Array:
+	return PackedFloat32Array()
+
+
+func set_state(_values: PackedFloat32Array) -> void:
+	pass
+
+
+## Like set_state(), but also shows and plays whatever happened since the last one.
+func show_state(values: PackedFloat32Array) -> void:
+	set_state(values)
+
+
+## Makes the area on the ground match the current state.
+func refresh_display() -> void:
+	pass
+
+
 ## Asks for an attack. If one can't start yet, the request is remembered for
 ## the given number of seconds.
 func request(_remember_for: float = 0.0) -> void:

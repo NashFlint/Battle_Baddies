@@ -5,6 +5,9 @@ extends Ability
 ## spot are pushed aside.
 
 enum State { IDLE, AIMING, AIRBORNE }
+## When characters under the landing spot are pushed aside. In online duels only the
+## host does this, and only after it has finished looking back in time.
+enum Push { NOW, LATER, NEVER }
 
 const PUSH_STEP := 0.05
 const MAX_PUSH := 4.0
@@ -21,22 +24,73 @@ const MAX_PUSH := 4.0
 ## The visible part of the user, lifted during the jump. The user itself stays at
 ## ground level so the camera and aiming don't bob up and down.
 @export var visual: Node3D
-@export var user_collision: CollisionShape3D
 @export var jump_sound: AudioStream
 @export var landing_sound: AudioStream
 
 var state := State.IDLE
+var push_mode := Push.NOW
+## Opponents only see where a leap will land once it has started.
+var shows_aiming := true
+## What the user collides with while on the ground.
+var ground_mask := AttackQuery.WORLD_LAYER | AttackQuery.CHARACTER_LAYER
 
 var _start := Vector3.ZERO
 var _landing := Vector3.ZERO
 var _elapsed := 0.0
-var _saved_layer := 0
-var _saved_mask := 0
+var _push_waiting := false
+## How many leaps have started and landed so far.
+var _started := 0
+var _landed := 0
 
 @onready var _area_display: AttackAreaDisplay = $AreaDisplay
 
 
-func _physics_process(delta: float) -> void:
+func _init() -> void:
+	state_size = 11
+
+
+func get_state() -> PackedFloat32Array:
+	return [
+		state, _start.x, _start.y, _start.z, _landing.x, _landing.y, _landing.z,
+		_elapsed, cooldown_left, _started, _landed,
+	]
+
+
+func set_state(values: PackedFloat32Array) -> void:
+	state = int(values[0]) as State
+	_start = Vector3(values[1], values[2], values[3])
+	_landing = Vector3(values[4], values[5], values[6])
+	_elapsed = values[7]
+	cooldown_left = values[8]
+	_started = int(values[9])
+	_landed = int(values[10])
+	_set_airborne(state == State.AIRBORNE)
+	_update_height()
+
+
+func show_state(values: PackedFloat32Array) -> void:
+	var started_before := _started
+	var landed_before := _landed
+	set_state(values)
+	if _landed != landed_before:
+		_show_landing()
+	if _started != started_before and state == State.AIRBORNE:
+		GameSound.play_at(user, _start, jump_sound)
+	refresh_display()
+
+
+func refresh_display() -> void:
+	if state == State.IDLE or (state == State.AIMING and not shows_aiming):
+		_area_display.stop_marking()
+		return
+	if not _area_display.is_marking():
+		_area_display.show_arc(radius, 360.0)
+		_place_display()
+		_area_display.reset_physics_interpolation()
+	_place_display()
+
+
+func tick(delta: float) -> void:
 	super(delta)
 	match state:
 		State.AIMING:
@@ -47,9 +101,8 @@ func _physics_process(delta: float) -> void:
 
 func press() -> void:
 	state = State.AIMING
-	_area_display.show_arc(radius, 360.0)
 	_update_landing()
-	_area_display.reset_physics_interpolation()
+	refresh_display()
 
 
 func release() -> void:
@@ -63,11 +116,9 @@ func release() -> void:
 	GameSound.play_at(user, _start, jump_sound)
 	if _start.distance_to(_landing) > 0.1:
 		user.look_at(_landing, Vector3.UP)
-	# With no physics layers, attacks and characters pass straight through.
-	_saved_layer = user.collision_layer
-	_saved_mask = user.collision_mask
-	user.collision_layer = 0
-	user.collision_mask = 0
+	_started += 1
+	_set_airborne(true)
+	refresh_display()
 
 
 func is_active() -> bool:
@@ -89,30 +140,56 @@ func controls_movement() -> bool:
 
 func _fly(delta: float) -> void:
 	_elapsed += delta
-	var progress := minf((_elapsed + 0.001) / air_time, 1.0)
+	var progress := _get_flight()
 	user.global_position = _start.lerp(_landing, progress)
-	visual.position.y = 4.0 * jump_height * progress * (1.0 - progress)
+	_update_height()
 	if progress >= 1.0:
 		_land()
 
 
 func _land() -> void:
 	state = State.IDLE
-	visual.position.y = 0.0
-	_area_display.flash()
-	AttackEffect.slam_circle(user, _landing, radius, _area_display.color)
-	GameSound.play_at(user, _landing, landing_sound)
-
-	var area := CylinderShape3D.new()
-	area.radius = radius
-	area.height = 2.0
-	var center := Transform3D(Basis.IDENTITY, _landing + Vector3.UP)
-	for target in AttackQuery.find_characters(user, area, center):
+	_landed += 1
+	_update_height()
+	_show_landing()
+	for target in AttackQuery.find_in_circle(user, _landing, radius):
 		AttackQuery.damage(target, damage)
 
-	_push_characters_aside()
-	user.collision_layer = _saved_layer
-	user.collision_mask = _saved_mask
+	if push_mode == Push.NOW:
+		_push_characters_aside()
+	_push_waiting = push_mode == Push.LATER
+	_set_airborne(false)
+
+
+## Pushes characters aside if that was put off when landing.
+func finish_push() -> void:
+	if _push_waiting:
+		_push_waiting = false
+		_push_characters_aside()
+
+
+func _show_landing() -> void:
+	_area_display.flash()
+	GameSound.play_at(user, _landing, landing_sound)
+	if not Replay.active:
+		AttackEffect.slam_circle(user, _landing, radius, _area_display.color)
+
+
+## With no physics layers, attacks and characters pass straight through.
+func _set_airborne(airborne: bool) -> void:
+	user.collision_layer = 0 if airborne else AttackQuery.CHARACTER_LAYER
+	user.collision_mask = 0 if airborne else ground_mask
+
+
+## How much of the jump is done, from 0 to 1.
+func _get_flight() -> float:
+	return minf((_elapsed + 0.001) / air_time, 1.0)
+
+
+func _update_height() -> void:
+	var progress := _get_flight()
+	var height := 4.0 * jump_height * progress * (1.0 - progress)
+	visual.position.y = height if state == State.AIRBORNE else 0.0
 
 
 ## Limits the aimed point to the jump range and keeps it inside the walls.
@@ -120,6 +197,10 @@ func _update_landing() -> void:
 	var offset := aim_point - user.global_position
 	offset.y = 0.0
 	_landing = _stop_at_walls(user.global_position, offset.limit_length(max_range))
+	_place_display()
+
+
+func _place_display() -> void:
 	_area_display.global_position = _landing + Vector3.UP * 0.05
 
 
@@ -151,20 +232,17 @@ func _push_characters_aside() -> void:
 			direction = -user.global_basis.z
 		direction = direction.normalized()
 
-		var before := body.global_position
 		var push := direction * _distance_to_clear(body, spot, direction)
 		var collision := body.move_and_collide(push)
 		if collision:
 			body.move_and_collide(collision.get_remainder().slide(collision.get_normal()))
-		var moved := body.global_position - before
 		# If a wall stopped the push, the user gives way by the rest.
-		spot -= direction * _distance_to_clear(body, spot - moved, direction)
+		spot -= direction * _distance_to_clear(body, spot, direction)
 	user.global_position = spot
 
 
 ## How far a body must move in a direction to stop overlapping the user at a spot.
-## Checks by moving the user the opposite way, because physics queries don't see
-## a body's new position until the next tick.
+## Checks by moving the user the opposite way.
 func _distance_to_clear(body: CharacterBody3D, spot: Vector3, direction: Vector3) -> float:
 	var distance := 0.0
 	while distance < MAX_PUSH and body in _characters_at(spot - direction * distance):
@@ -173,5 +251,4 @@ func _distance_to_clear(body: CharacterBody3D, spot: Vector3, direction: Vector3
 
 
 func _characters_at(spot: Vector3) -> Array[CharacterBody3D]:
-	var at := Transform3D(Basis.IDENTITY, spot + user_collision.position)
-	return AttackQuery.find_characters(user, user_collision.shape, at)
+	return AttackQuery.find_in_circle(user, spot, AttackQuery.CHARACTER_RADIUS)

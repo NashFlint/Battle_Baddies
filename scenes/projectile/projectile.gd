@@ -12,14 +12,14 @@ var shooter: CharacterBody3D
 var damage := 0.0
 var velocity := Vector3.ZERO
 
-@onready var _shape: Shape3D = $Shape.shape
+@onready var _shape: SphereShape3D = $Shape.shape
 
 
 func _physics_process(delta: float) -> void:
 	global_position += velocity * delta
 	lifetime -= delta
 
-	var targets := AttackQuery.find_characters(shooter, _shape, global_transform)
+	var targets := AttackQuery.find_in_circle(shooter, global_position, _shape.radius)
 	if not targets.is_empty():
 		AttackQuery.damage(targets[0], damage)
 		_burst()

@@ -19,7 +19,7 @@ var state := State.IDLE
 var _timer := 0.0
 
 
-func _physics_process(delta: float) -> void:
+func tick(delta: float) -> void:
 	super(delta)
 	_timer -= delta
 	if _timer >= delta / 2.0:

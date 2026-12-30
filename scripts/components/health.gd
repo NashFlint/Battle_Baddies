@@ -9,6 +9,8 @@ signal died
 @export var max_health: float = 100.0
 
 var current: float
+## When true, attacks do nothing. Used when someone else decides the damage.
+var locked := false
 
 
 func _ready() -> void:
@@ -25,13 +27,26 @@ func is_dead() -> bool:
 
 
 func take_damage(amount: float) -> void:
-	if is_dead() or amount <= 0.0:
+	if locked or is_dead() or amount <= 0.0:
 		return
+	_lose(amount)
+
+
+func _lose(amount: float) -> void:
 	current = maxf(current - amount, 0.0)
 	changed.emit(current, max_health)
 	damaged.emit(amount)
 	if is_dead():
 		died.emit()
+
+
+## Shows the health decided by the host of an online duel.
+func show_value(value: float) -> void:
+	if value < current:
+		_lose(current - value)
+	elif value > current:
+		current = value
+		changed.emit(current, max_health)
 
 
 ## Restores health up to the maximum. Does not revive the dead.

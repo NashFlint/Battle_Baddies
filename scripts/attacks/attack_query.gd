@@ -1,25 +1,49 @@
 class_name AttackQuery
-## Shared helper for finding what an attack hits.
+## Shared helper for finding what an attack hits. Every character counts as an
+## upright cylinder. This is calculated directly instead of asking the physics
+## engine, so it can also be used for where a character was a moment ago.
 
 ## Physics layers, matching the names in Project Settings.
 const WORLD_LAYER := 1
 const CHARACTER_LAYER := 2
+## Every character that can be hit is in this group.
+const GROUP := &"characters"
+const CHARACTER_RADIUS := 0.5
 
 
-## Returns every character touching a shape, except the attacker.
-static func find_characters(
-	attacker: CollisionObject3D, shape: Shape3D, at: Transform3D
+## Returns every character touching a circle on the ground, except the attacker.
+static func find_in_circle(
+	attacker: Node3D, center: Vector3, radius: float
 ) -> Array[CharacterBody3D]:
-	var query := PhysicsShapeQueryParameters3D.new()
-	query.shape = shape
-	query.transform = at
-	query.collision_mask = CHARACTER_LAYER
-	query.exclude = [attacker.get_rid()]
+	return _find(attacker, func(spot: Vector3) -> bool:
+		return flat_distance(spot, center) < radius + CHARACTER_RADIUS)
+
+
+## Returns every character touching a rectangle, except the attacker. It starts at
+## a transform and goes forward.
+static func find_in_rectangle(
+	attacker: Node3D, at: Transform3D, length: float, width: float
+) -> Array[CharacterBody3D]:
+	var to_local := at.affine_inverse()
+	return _find(attacker, func(spot: Vector3) -> bool:
+		var local := to_local * spot
+		var x := maxf(absf(local.x) - width / 2.0, 0.0)
+		var z := maxf(absf(local.z + length / 2.0) - length / 2.0, 0.0)
+		return Vector2(x, z).length() < CHARACTER_RADIUS)
+
+
+static func flat_distance(a: Vector3, b: Vector3) -> float:
+	return Vector2(a.x - b.x, a.z - b.z).length()
+
+
+static func _find(attacker: Node3D, is_hit: Callable) -> Array[CharacterBody3D]:
 	var found: Array[CharacterBody3D] = []
-	for result in attacker.get_world_3d().direct_space_state.intersect_shape(query):
-		var body := result.collider as CharacterBody3D
-		if body and body not in found:
-			found.append(body)
+	for node in attacker.get_tree().get_nodes_in_group(GROUP):
+		var body := node as CharacterBody3D
+		# Characters in the air are on no layer and can't be hit.
+		if body and body != attacker and body.collision_layer & CHARACTER_LAYER:
+			if is_hit.call(body.global_position):
+				found.append(body)
 	return found
 
 
