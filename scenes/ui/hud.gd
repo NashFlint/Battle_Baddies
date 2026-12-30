@@ -3,7 +3,8 @@ extends CanvasLayer
 
 @export var player: Player
 
-@onready var _health_bar: ProgressBar = %HealthBar
+## Cuts off the health bar's filled image from the right as health drops.
+@onready var _health_fill: Control = %HealthFill
 @onready var _health_label: Label = %HealthLabel
 
 
@@ -18,6 +19,5 @@ func _ready() -> void:
 
 
 func _update_health(current: float, maximum: float) -> void:
-	_health_bar.max_value = maximum
-	_health_bar.value = current
+	_health_fill.anchor_right = clampf(current / maximum, 0.0, 1.0)
 	_health_label.text = "%d / %d" % [ceili(current), maximum]

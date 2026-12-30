@@ -1,53 +1,128 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/ui/ability_slot.gd" id="1_slot"]
+[ext_resource type="Texture2D" path="res://assets/ui/celestial/slot_ready.png" id="slot_ready"]
+[ext_resource type="Texture2D" path="res://assets/ui/celestial/slot_empty.png" id="slot_empty"]
+[ext_resource type="Texture2D" path="res://assets/ui/celestial/slot_cooling.png" id="slot_cooling"]
+[ext_resource type="Texture2D" path="res://assets/ui/celestial/slot_frame.png" id="slot_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/celestial/slot_active.png" id="slot_active"]
+[ext_resource type="Font" path="res://assets/ui/celestial/font.tres" id="font"]
 
-[sub_resource type="StyleBoxFlat" id="active_border"]
-draw_center = false
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(1, 1, 1, 1)
+[sub_resource type="StyleBoxFlat" id="tag"]
+content_margin_left = 6.0
+content_margin_top = 0.0
+content_margin_right = 6.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 0.965, 0.87, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.76, 0.56, 0.27, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
 
 [node name="AbilitySlot" type="Control"]
 custom_minimum_size = Vector2(60, 60)
 mouse_filter = 2
 script = ExtResource("1_slot")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Ready" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.1, 0.1, 0.1, 1)
+texture = ExtResource("slot_ready")
+expand_mode = 1
 
-[node name="Fill" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-color = Color(0.55, 0.55, 0.55, 1)
-
-[node name="ActiveBorder" type="Panel" parent="."]
+[node name="Empty" type="TextureRect" parent="."]
 visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("active_border")
+texture = ExtResource("slot_empty")
+expand_mode = 1
 
-[node name="Label" type="Label" parent="."]
+[node name="Fill" type="Control" parent="."]
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+
+[node name="Cooling" type="TextureRect" parent="Fill"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+mouse_filter = 2
+texture = ExtResource("slot_cooling")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Frame" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 68.0
+offset_bottom = 68.0
+mouse_filter = 2
+texture = ExtResource("slot_frame")
+expand_mode = 1
+
+[node name="ActiveBorder" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 68.0
+offset_bottom = 68.0
+mouse_filter = 2
+texture = ExtResource("slot_active")
+expand_mode = 1
+
+[node name="CooldownLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.07, 0.1, 0.2, 1)
 theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 16
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = 6.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.24, 0.2, 0.37, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("tag")
 horizontal_alignment = 1
 vertical_alignment = 1

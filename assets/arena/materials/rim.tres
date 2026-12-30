@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/toon.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/light_color = Color(0.6392, 0.698, 0.8549, 1)
+shader_parameter/shade_color = Color(0.3216, 0.3725, 0.6118, 1)
+shader_parameter/piece_variation = 0.05
+shader_parameter/paint_strength = 0.1
+shader_parameter/paint_scale = 0.5
+shader_parameter/moonlight_pool = 0.2

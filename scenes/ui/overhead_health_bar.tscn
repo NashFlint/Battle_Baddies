@@ -3,10 +3,27 @@
 [ext_resource type="Script" path="res://scenes/ui/overhead_health_bar.gd" id="1_bar"]
 
 [sub_resource type="StyleBoxFlat" id="background"]
-bg_color = Color(0.1, 0.1, 0.1, 1)
+bg_color = Color(0.12, 0.165, 0.28, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.89, 0.7, 0.33, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="fill"]
-bg_color = Color(0.8, 0.25, 0.2, 1)
+bg_color = Color(0.94, 0.38, 0.33, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [node name="OverheadHealthBar" type="CanvasLayer"]
 process_priority = 10
