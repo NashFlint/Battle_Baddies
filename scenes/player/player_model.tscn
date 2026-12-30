@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/player/player.glb" id="1_vyyk8"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/player/player_animations.tres" id="2_cuhgi"]
+[ext_resource type="PackedScene" path="res://assets/weapons/katana/katana.glb" id="3_e734v"]
+
+[node name="PlayerModel" type="Node3D" unique_id=835174511]
+
+[node name="Character" parent="." unique_id=1774303223 instance=ExtResource("1_vyyk8")]
+
+[node name="Animations" type="AnimationPlayer" parent="." unique_id=1744911977]
+root_node = NodePath("../Character")
+callback_mode_process = 0
+libraries/ = ExtResource("2_cuhgi")
+autoplay = &"guard"
+
+[node name="RightHand" type="BoneAttachment3D" parent="." unique_id=968618768]
+bone_name = "J_Bip_R_Hand"
+use_external_skeleton = true
+external_skeleton = NodePath("../Character/Skeleton3D")
+
+[node name="Katana" parent="RightHand" unique_id=475803050 instance=ExtResource("3_e734v")]
+transform = Transform3D(0, 0, -1, -1, 0, 0, 0, 1, 0, -0.062, -0.03, 0)

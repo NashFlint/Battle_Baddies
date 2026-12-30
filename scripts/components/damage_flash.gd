@@ -20,6 +20,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_overlay.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_overlay.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	# Hair is made of thin sheets that can be seen from both sides.
+	_overlay.cull_mode = BaseMaterial3D.CULL_DISABLED
 	if visual is MeshInstance3D:
 		_models.append(visual)
 	for model in visual.find_children("*", "MeshInstance3D", true, false):

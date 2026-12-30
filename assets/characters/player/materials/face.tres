@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/character.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/textures/face.png" id="2"]
+[ext_resource type="Shader" path="res://assets/shaders/character_outline.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="outline"]
+shader = ExtResource("3")
+shader_parameter/albedo_texture = ExtResource("2")
+
+[resource]
+next_pass = SubResource("outline")
+shader = ExtResource("1")
+shader_parameter/albedo_texture = ExtResource("2")
+shader_parameter/shade_tint = Color(0.969, 0.812, 0.859, 1)
+shader_parameter/shade_offset = 0.71
+shader_parameter/edge_softness = 0.09
+shader_parameter/shadow_strength = 0.0
