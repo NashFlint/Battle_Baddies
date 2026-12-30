@@ -1,0 +1,10 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/sounds/enemy_slam_1.wav" id="1_jf64f"]
+[ext_resource type="AudioStream" path="res://assets/audio/sounds/enemy_slam_2.wav" id="2_dgjkf"]
+
+[resource]
+random_pitch = 1.08
+streams_count = 2
+stream_0/stream = ExtResource("1_jf64f")
+stream_1/stream = ExtResource("2_dgjkf")

@@ -4,6 +4,7 @@ extends CanvasLayer
 
 @export var character: Node3D
 @export_multiline var message: String = ""
+@export var music: AudioStream
 
 
 func _ready() -> void:
@@ -17,6 +18,7 @@ func _on_character_died() -> void:
 	if get_tree().paused:
 		return
 	show()
+	GameSound.play_flat(self, music, &"Music")
 	get_tree().paused = true
 
 

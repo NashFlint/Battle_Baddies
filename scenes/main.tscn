@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/audio/soundtrack.tscn" id="soundtrack"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/victory.ogg" id="victory"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/defeat.ogg" id="defeat"]
 [ext_resource type="PackedScene" path="res://scenes/arena/arena.tscn" id="1_arena"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="3_camera"]
@@ -28,8 +31,13 @@ player = NodePath("../Player")
 character = NodePath("../Player")
 message = "Defeated
 Press R to restart"
+music = ExtResource("defeat")
 
 [node name="VictoryScreen" parent="." node_paths=PackedStringArray("character") instance=ExtResource("6_end")]
 character = NodePath("../Enemy")
 message = "Victory
 Press R to restart"
+music = ExtResource("victory")
+
+[node name="Soundtrack" parent="." node_paths=PackedStringArray("characters") instance=ExtResource("soundtrack")]
+characters = [NodePath("../Player"), NodePath("../Enemy")]

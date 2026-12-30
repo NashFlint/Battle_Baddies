@@ -130,6 +130,7 @@ func _hit() -> void:
 	var swing := swings[step]
 	_area_display.flash()
 	_show_slice(swing)
+	GameSound.play_at(owner, global_position, swing.sound)
 
 	var sphere := SphereShape3D.new()
 	sphere.radius = swing.reach

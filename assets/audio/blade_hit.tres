@@ -1,0 +1,14 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/sounds/blade_hit_1.wav" id="1_tsqh8"]
+[ext_resource type="AudioStream" path="res://assets/audio/sounds/blade_hit_2.wav" id="2_6cbl8"]
+[ext_resource type="AudioStream" path="res://assets/audio/sounds/blade_hit_3.wav" id="3_4pb8m"]
+[ext_resource type="AudioStream" path="res://assets/audio/sounds/blade_hit_4.wav" id="4_wa4lp"]
+
+[resource]
+random_pitch = 1.08
+streams_count = 4
+stream_0/stream = ExtResource("1_tsqh8")
+stream_1/stream = ExtResource("2_6cbl8")
+stream_2/stream = ExtResource("3_4pb8m")
+stream_3/stream = ExtResource("4_wa4lp")

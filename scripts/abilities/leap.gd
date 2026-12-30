@@ -22,6 +22,8 @@ const MAX_PUSH := 4.0
 ## ground level so the camera and aiming don't bob up and down.
 @export var visual: Node3D
 @export var user_collision: CollisionShape3D
+@export var jump_sound: AudioStream
+@export var landing_sound: AudioStream
 
 var state := State.IDLE
 
@@ -58,6 +60,7 @@ func release() -> void:
 	cooldown_left = cooldown
 	_elapsed = 0.0
 	_start = user.global_position
+	GameSound.play_at(user, _start, jump_sound)
 	if _start.distance_to(_landing) > 0.1:
 		user.look_at(_landing, Vector3.UP)
 	# With no physics layers, attacks and characters pass straight through.
@@ -98,6 +101,7 @@ func _land() -> void:
 	visual.position.y = 0.0
 	_area_display.flash()
 	AttackEffect.slam_circle(user, _landing, radius, _area_display.color)
+	GameSound.play_at(user, _landing, landing_sound)
 
 	var area := CylinderShape3D.new()
 	area.radius = radius

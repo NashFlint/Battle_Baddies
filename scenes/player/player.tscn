@@ -1,5 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/components/hurt_sound.gd" id="hurt_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/player_hurt.tres" id="snd_player_hurt"]
+[ext_resource type="AudioStream" path="res://assets/audio/strike_charge.tres" id="snd_strike_charge"]
+[ext_resource type="AudioStream" path="res://assets/audio/slam.tres" id="snd_slam"]
+[ext_resource type="AudioStream" path="res://assets/audio/footstep.tres" id="snd_footstep"]
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/components/health.gd" id="2_health"]
 [ext_resource type="Script" path="res://scripts/components/damage_flash.gd" id="flash"]
@@ -25,6 +30,7 @@ user = NodePath("../..")
 combo = NodePath("../../BasicAttack")
 strike = NodePath("../../StrongAttack")
 leap = NodePath("../../MovementAbility")
+footstep_sound = ExtResource("snd_footstep")
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -37,11 +43,17 @@ script = ExtResource("2_health")
 script = ExtResource("flash")
 visual = NodePath("../Visual")
 
+[node name="HurtSound" type="Node" parent="."]
+script = ExtResource("hurt_sound")
+sound = ExtResource("snd_player_hurt")
+
 [node name="BasicAttack" parent="." instance=ExtResource("3_attack")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="StrongAttack" parent="." instance=ExtResource("4_strike")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+charge_sound = ExtResource("snd_strike_charge")
+hit_sound = ExtResource("snd_slam")
 
 [node name="MovementAbility" parent="." node_paths=PackedStringArray("visual", "user_collision") instance=ExtResource("5_leap")]
 visual = NodePath("../Visual")

@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/components/hurt_sound.gd" id="hurt_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/blade_hit.tres" id="snd_blade_hit"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemy_strike_charge.tres" id="snd_enemy_strike_charge"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemy_slam.tres" id="snd_enemy_slam"]
 [ext_resource type="Script" path="res://scenes/enemy/enemy.gd" id="1_enemy"]
 [ext_resource type="Script" path="res://scripts/components/health.gd" id="2_health"]
 [ext_resource type="Script" path="res://scripts/components/damage_flash.gd" id="flash"]
@@ -54,6 +58,10 @@ max_health = 400.0
 script = ExtResource("flash")
 visual = NodePath("../Visual")
 
+[node name="HurtSound" type="Node" parent="."]
+script = ExtResource("hurt_sound")
+sound = ExtResource("snd_blade_hit")
+
 [node name="HeavyAttack" parent="." instance=ExtResource("3_heavy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 damage = 30.0
@@ -65,6 +73,8 @@ move_while_charging = false
 turn_while_charging = false
 area_color = Color(0.94, 0.38, 0.33, 1)
 cooldown = 2.0
+charge_sound = ExtResource("snd_enemy_strike_charge")
+hit_sound = ExtResource("snd_enemy_slam")
 
 [node name="Charge" parent="." instance=ExtResource("4_charge")]
 

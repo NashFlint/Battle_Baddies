@@ -6,6 +6,8 @@ extends Control
 const COOLDOWN_ICON_ALPHA := 0.45
 
 @export var icon: Texture2D
+## Plays when the cooldown ends. Leave empty for no sound.
+@export var ready_sound: AudioStream
 
 ## The attack or ability shown. Needs is_active(), get_cooldown_left() and
 ## get_cooldown_total().
@@ -27,6 +29,7 @@ func _ready() -> void:
 
 func setup(action: StringName, source: Node) -> void:
 	_source = source
+	_empty_image.hide()
 	_button_label.text = _get_button_name(action)
 
 
@@ -36,6 +39,8 @@ func _process(_delta: float) -> void:
 	_active_border.visible = _source.is_active()
 	var left: float = _source.get_cooldown_left()
 	var cooling := left > 0.0
+	if _empty_image.visible and not cooling:
+		GameSound.play_flat(self, ready_sound, &"Interface")
 	_ready_image.visible = not cooling
 	_empty_image.visible = cooling
 	_fill.visible = cooling

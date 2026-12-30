@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/ability_ready.tres" id="snd_ability_ready"]
 [ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ability_slot.tscn" id="2_slot"]
 [ext_resource type="Texture2D" path="res://assets/ui/celestial/portrait_placeholder.png" id="portrait_placeholder"]
@@ -75,11 +76,13 @@ icon = ExtResource("icon_basic")
 unique_name_in_owner = true
 layout_mode = 2
 icon = ExtResource("icon_strong")
+ready_sound = ExtResource("snd_ability_ready")
 
 [node name="MovementSlot" parent="Layout/Right/Slots" instance=ExtResource("2_slot")]
 unique_name_in_owner = true
 layout_mode = 2
 icon = ExtResource("icon_movement")
+ready_sound = ExtResource("snd_ability_ready")
 
 [node name="HealthBar" type="Control" parent="Layout/Right"]
 custom_minimum_size = Vector2(400, 36)

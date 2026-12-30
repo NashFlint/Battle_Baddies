@@ -12,6 +12,7 @@ enum State { IDLE, WINDUP, RECOVERING }
 @export var windup_time: float = 0.5
 ## Seconds standing still after firing.
 @export var recovery_time: float = 0.3
+@export var fire_sound: AudioStream
 
 var state := State.IDLE
 
@@ -55,3 +56,4 @@ func _fire() -> void:
 	projectile.global_position = global_position
 	projectile.reset_physics_interpolation()
 	AttackEffect.burst(user, global_position + projectile.velocity * 0.05, projectile.color, 8)
+	GameSound.play_at(user, global_position, fire_sound)

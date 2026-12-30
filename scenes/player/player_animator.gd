@@ -19,6 +19,7 @@ const ACTIONS: Array[StringName] = [&"swing_1", &"swing_2", &"swing_3", &"strike
 @export var leap: Leap
 ## The movement speed at which the feet match the ground, in metres per second.
 @export var run_animation_speed: float = 6.0
+@export var footstep_sound: AudioStream
 
 var _action: StringName
 var _progress := 0.0
@@ -28,8 +29,11 @@ var _run_direction := Vector2(0, 1)
 var _moving := 0.0
 var _upper := 0.0
 var _lower := 0.0
+## Which feet are off the ground, for footstep sounds.
+var _lifted := {}
 
 @onready var _tree: AnimationTree = $AnimationTree
+@onready var _skeleton: Skeleton3D = $Character/Skeleton3D
 
 
 func _ready() -> void:
@@ -46,6 +50,7 @@ func _physics_process(delta: float) -> void:
 	_update_running(delta)
 	_update_action(delta)
 	_tree.advance(delta)
+	_update_footsteps()
 
 
 func _update_running(delta: float) -> void:
@@ -59,6 +64,21 @@ func _update_running(delta: float) -> void:
 		_tree.set("parameters/run_speed/scale", speed / run_animation_speed)
 	_tree.set("parameters/run_direction/blend_position", _run_direction)
 	_tree.set("parameters/moving/blend_amount", _moving)
+
+
+## Plays a step each time a foot comes down while running. Heights are in the
+## model's own size, measured at the ankle.
+func _update_footsteps() -> void:
+	const UP := 0.17
+	const DOWN := 0.12
+	for foot: String in ["J_Bip_L_Foot", "J_Bip_R_Foot"]:
+		var spot := _skeleton.get_bone_global_pose(_skeleton.find_bone(foot)).origin
+		if spot.y > UP:
+			_lifted[foot] = true
+		elif spot.y < DOWN and _lifted.get(foot, false):
+			_lifted[foot] = false
+			if user.velocity.length() > 0.1 and leap.state != Leap.State.AIRBORNE:
+				GameSound.play_at(user, _skeleton.global_transform * spot, footstep_sound)
 
 
 func _update_action(delta: float) -> void:

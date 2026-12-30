@@ -14,3 +14,4 @@ extends Resource
 ## Looks only: whether the blade goes from right to left, and how thick its slice is.
 @export var right_to_left: bool = true
 @export var slice_strength: float = 1.0
+@export var sound: AudioStream

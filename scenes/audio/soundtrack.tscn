@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/audio/soundtrack.gd" id="1_soundtrack"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/battle_rpg.ogg" id="2_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/hall.ogg" id="3_hall"]
+
+[node name="Soundtrack" type="Node"]
+process_mode = 3
+script = ExtResource("1_soundtrack")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_music")
+autoplay = true
+bus = &"Music"
+
+[node name="Hall" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_hall")
+autoplay = true
+bus = &"Ambience"

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/jump.tres" id="snd_jump"]
+[ext_resource type="AudioStream" path="res://assets/audio/landing.tres" id="snd_landing"]
 [ext_resource type="Script" path="res://scripts/abilities/leap.gd" id="1_leap"]
 [ext_resource type="Script" path="res://scripts/attacks/attack_area_display.gd" id="2_display"]
 
@@ -10,6 +12,8 @@ max_range = 8.0
 radius = 2.5
 air_time = 0.6
 jump_height = 3.0
+jump_sound = ExtResource("snd_jump")
+landing_sound = ExtResource("snd_landing")
 cooldown = 5.0
 
 [node name="AreaDisplay" type="MeshInstance3D" parent="."]

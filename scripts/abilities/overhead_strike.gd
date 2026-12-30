@@ -18,6 +18,9 @@ enum State { IDLE, CHARGING, STRIKING }
 @export var turn_while_charging: bool = true
 ## Accent color of the area shown on the ground.
 @export var area_color: Color = Color(0.435, 0.941, 0.878)
+## Swells while charging. Should be as long as the charge.
+@export var charge_sound: AudioStream
+@export var hit_sound: AudioStream
 
 var state := State.IDLE
 
@@ -46,6 +49,7 @@ func press() -> void:
 	_charge = 0.0
 	_area_display.color = area_color
 	_area_display.show_rectangle(length, width)
+	GameSound.play_at(user, global_position, charge_sound)
 
 
 func is_active() -> bool:
@@ -79,6 +83,7 @@ func _strike() -> void:
 	cooldown_left = cooldown
 	_area_display.flash()
 	AttackEffect.slam_line(user, user.global_transform, length, width, area_color)
+	GameSound.play_at(user, global_position, hit_sound)
 
 	var box := BoxShape3D.new()
 	box.size = Vector3(width, 2.0, length)

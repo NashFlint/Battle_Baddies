@@ -18,6 +18,10 @@ enum State { IDLE, WARNING, RUSHING, RECOVERING }
 @export var recovery_time: float = 0.6
 ## Looks only: size of the burst when the rush hits someone, in metres.
 @export var impact_radius: float = 1.2
+## Swells during the warning. Should be as long as the warning.
+@export var warning_sound: AudioStream
+@export var rush_sound: AudioStream
+@export var hit_sound: AudioStream
 
 var state := State.IDLE
 
@@ -48,6 +52,7 @@ func _physics_process(delta: float) -> void:
 func press() -> void:
 	state = State.WARNING
 	_timer = warning_time
+	GameSound.play_at(user, user.global_position, warning_sound)
 	_area_display.show_rectangle(_get_clear_distance() + _get_front(), width)
 	_place_display()
 	_area_display.reset_physics_interpolation()
@@ -78,6 +83,7 @@ func _start_rush() -> void:
 	_trail = AttackEffect.slam_line(
 		user, user.global_transform, distance, width, _area_display.color, distance / speed, false
 	)
+	GameSound.play_at(user, user.global_position, rush_sound)
 
 
 func _rush(delta: float) -> void:
@@ -97,6 +103,7 @@ func _rush(delta: float) -> void:
 		_trail.stop()
 		var front := user.global_position + forward * _get_front()
 		AttackEffect.slam_circle(user, front, impact_radius, _area_display.color)
+		GameSound.play_at(user, front, hit_sound)
 		return
 
 	user.global_position += forward * step

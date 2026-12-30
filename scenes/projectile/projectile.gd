@@ -6,6 +6,7 @@ extends Node3D
 @export var lifetime: float = 5.0
 ## Color of the burst on impact.
 @export var color: Color = Color(0.94, 0.38, 0.33)
+@export var hit_sound: AudioStream
 
 var shooter: CharacterBody3D
 var damage := 0.0
@@ -30,4 +31,5 @@ func _physics_process(delta: float) -> void:
 
 func _burst() -> void:
 	AttackEffect.burst(self, global_position, color, 18)
+	GameSound.play_at(self, global_position, hit_sound)
 	queue_free()

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/projectile_hit.tres" id="snd_projectile_hit"]
 [ext_resource type="Script" path="res://scenes/projectile/projectile.gd" id="1_projectile"]
 
 [sub_resource type="StandardMaterial3D" id="material"]
@@ -15,6 +16,7 @@ radius = 0.3
 
 [node name="Projectile" type="Node3D"]
 script = ExtResource("1_projectile")
+hit_sound = ExtResource("snd_projectile_hit")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
 mesh = SubResource("mesh")

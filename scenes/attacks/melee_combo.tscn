@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/audio/swing.tres" id="snd_swing"]
+[ext_resource type="AudioStream" path="res://assets/audio/swing_heavy.tres" id="snd_swing_heavy"]
 [ext_resource type="Script" path="res://scripts/attacks/melee_combo.gd" id="1_combo"]
 [ext_resource type="Script" path="res://scripts/attacks/melee_swing.gd" id="2_swing"]
 [ext_resource type="Script" path="res://scripts/attacks/attack_area_display.gd" id="3_display"]
@@ -11,6 +13,7 @@ windup = 0.1
 recovery = 0.2
 reach = 2.5
 arc = 120.0
+sound = ExtResource("snd_swing")
 
 [sub_resource type="Resource" id="swing_2"]
 script = ExtResource("2_swing")
@@ -20,6 +23,7 @@ recovery = 0.2
 reach = 2.5
 arc = 120.0
 right_to_left = false
+sound = ExtResource("snd_swing")
 
 [sub_resource type="Resource" id="swing_3"]
 script = ExtResource("2_swing")
@@ -29,6 +33,7 @@ recovery = 0.25
 reach = 2.5
 arc = 120.0
 slice_strength = 1.4
+sound = ExtResource("snd_swing_heavy")
 
 [node name="MeleeCombo" type="Node3D"]
 script = ExtResource("1_combo")
