@@ -5,11 +5,13 @@ extends MeshInstance3D
 
 const ARC_SEGMENTS := 48
 const AIMING_COLOR := Color(1, 1, 1, 0.2)
-const READY_COLOR := Color(1, 1, 1, 0.4)
+const FILL_COLOR := Color(1, 1, 1, 0.35)
 const HIT_COLOR := Color(1, 1, 1, 0.7)
 
 var _material := StandardMaterial3D.new()
 var _flash_left := 0.0
+## A second copy of the shape, stretched outward to show progress.
+var _fill := MeshInstance3D.new()
 
 
 func _ready() -> void:
@@ -18,6 +20,14 @@ func _ready() -> void:
 	_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	hide()
+
+	var fill_material := _material.duplicate() as StandardMaterial3D
+	fill_material.albedo_color = FILL_COLOR
+	_fill.material_override = fill_material
+	_fill.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_fill.position.y = 0.01
+	_fill.hide()
+	add_child(_fill)
 
 
 func _physics_process(delta: float) -> void:
@@ -45,14 +55,18 @@ func show_rectangle(length: float, width: float) -> void:
 	]))
 
 
-## Brightens the area to show that the attack can be released.
-func mark_ready() -> void:
-	_material.albedo_color = READY_COLOR
+## Fills the area from the near end to the far end. 0 is empty and 1 is full.
+func set_fill(amount: float) -> void:
+	_fill.scale.z = clampf(amount, 0.001, 1.0)
+	if not _fill.visible:
+		_fill.show()
+		_fill.reset_physics_interpolation()
 
 
 ## Lights the area up briefly as the attack hits, then hides it.
 func flash(duration: float = 0.1) -> void:
 	_material.albedo_color = HIT_COLOR
+	_fill.hide()
 	_flash_left = duration
 
 
@@ -65,6 +79,8 @@ func _show_shape(outline: PackedVector3Array) -> void:
 		shape.surface_add_vertex(outline[i + 1])
 	shape.surface_end()
 	mesh = shape
+	_fill.mesh = shape
+	_fill.hide()
 	_material.albedo_color = AIMING_COLOR
 	_flash_left = 0.0
 	show()

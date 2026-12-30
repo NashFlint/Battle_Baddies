@@ -32,7 +32,7 @@ func _physics_process(delta: float) -> void:
 		face_point(aim_point)
 
 
-## Pressing a button starts aiming its ability, and letting go uses it.
+## Tells abilities when their button is pressed and let go.
 func _handle_ability_input(aim_point: Vector3) -> void:
 	if _active_ability and not _active_ability.is_active():
 		_active_ability = null

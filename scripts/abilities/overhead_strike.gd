@@ -1,12 +1,12 @@
 class_name OverheadStrike
 extends Ability
-## Strong attack. Hold to charge while moving, release to hit a long rectangle.
-## Releasing before the charge is finished cancels it.
+## Strong attack. One press starts a charge that can't be cancelled. The user can
+## move and turn while charging, and the strike lands when the charge is full.
 
 enum State { IDLE, CHARGING, STRIKING }
 
 @export var damage: float = 40.0
-## Seconds the button must be held.
+## Seconds from the button press until the strike lands.
 @export var charge_time: float = 1.0
 ## Seconds the user stands still as the attack happens.
 @export var strike_time: float = 0.4
@@ -28,32 +28,19 @@ func _physics_process(delta: float) -> void:
 	match state:
 		State.CHARGING:
 			_charge += delta
-			if is_charged():
-				_area_display.mark_ready()
+			_area_display.set_fill(_charge / charge_time)
+			if _charge > charge_time - delta / 2.0:
+				_strike()
 		State.STRIKING:
 			_strike_left -= delta
 			if _strike_left < delta / 2.0:
 				state = State.IDLE
 
 
-func is_charged() -> bool:
-	return _charge >= charge_time - 0.001
-
-
 func press() -> void:
 	state = State.CHARGING
 	_charge = 0.0
 	_area_display.show_rectangle(length, width)
-
-
-func release() -> void:
-	if state != State.CHARGING:
-		return
-	if is_charged():
-		_strike()
-	else:
-		state = State.IDLE
-		_area_display.hide()
 
 
 func is_active() -> bool:

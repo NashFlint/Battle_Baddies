@@ -1,7 +1,7 @@
 class_name Ability
 extends Node3D
-## Common base for abilities that are aimed while a button is held and used on
-## release. The character using the ability is the owner of this node.
+## Common base for abilities. Each one decides what pressing and releasing its
+## button does. The character using the ability is the owner of this node.
 
 ## Seconds before the ability can be used again.
 @export var cooldown: float = 5.0
@@ -29,12 +29,12 @@ func get_cooldown_total() -> float:
 	return cooldown
 
 
-## Starts aiming.
+## Called when the ability's button is pressed and it is off cooldown.
 func press() -> void:
 	pass
 
 
-## Uses the ability, or cancels it if it isn't ready.
+## Called every tick the button is up while the ability is active.
 func release() -> void:
 	pass
 
