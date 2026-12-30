@@ -3,3 +3,6 @@
 
 # Local copy of the Godot editor (too large for Git)
 tools/
+
+# Built copies of the game
+builds/
