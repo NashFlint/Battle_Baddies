@@ -1,0 +1,5 @@
+# Godot's generated cache (rebuilt automatically)
+.godot/
+
+# Local copy of the Godot editor (too large for Git)
+tools/
