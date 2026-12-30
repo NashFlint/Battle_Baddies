@@ -4,6 +4,8 @@ extends Node3D
 
 ## Seconds before disappearing if nothing is hit.
 @export var lifetime: float = 5.0
+## Color of the burst on impact.
+@export var color: Color = Color(0.94, 0.38, 0.33)
 
 var shooter: CharacterBody3D
 var damage := 0.0
@@ -19,6 +21,13 @@ func _physics_process(delta: float) -> void:
 	var targets := AttackQuery.find_characters(shooter, _shape, global_transform)
 	if not targets.is_empty():
 		AttackQuery.damage(targets[0], damage)
+		_burst()
+	elif AttackQuery.touches_wall(self, _shape, global_transform):
+		_burst()
+	elif lifetime <= 0.0:
 		queue_free()
-	elif lifetime <= 0.0 or AttackQuery.touches_wall(self, _shape, global_transform):
-		queue_free()
+
+
+func _burst() -> void:
+	AttackEffect.burst(self, global_position, color, 18)
+	queue_free()

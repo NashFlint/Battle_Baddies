@@ -11,3 +11,6 @@ extends Resource
 @export var reach: float = 2.5
 ## Width of the swing in degrees, centered on the facing direction.
 @export_range(10.0, 360.0) var arc: float = 120.0
+## Looks only: whether the blade goes from right to left, and how thick its slice is.
+@export var right_to_left: bool = true
+@export var slice_strength: float = 1.0

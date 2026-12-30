@@ -19,6 +19,7 @@ windup = 0.1
 recovery = 0.2
 reach = 2.5
 arc = 120.0
+right_to_left = false
 
 [sub_resource type="Resource" id="swing_3"]
 script = ExtResource("2_swing")
@@ -27,6 +28,7 @@ windup = 0.25
 recovery = 0.25
 reach = 2.5
 arc = 120.0
+slice_strength = 1.4
 
 [node name="MeleeCombo" type="Node3D"]
 script = ExtResource("1_combo")

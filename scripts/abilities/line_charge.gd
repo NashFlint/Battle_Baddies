@@ -16,11 +16,14 @@ enum State { IDLE, WARNING, RUSHING, RECOVERING }
 @export var speed: float = 20.0
 ## Seconds spent standing still after the rush.
 @export var recovery_time: float = 0.6
+## Looks only: size of the burst when the rush hits someone, in metres.
+@export var impact_radius: float = 1.2
 
 var state := State.IDLE
 
 var _timer := 0.0
 var _distance_left := 0.0
+var _trail: AttackEffect
 
 @onready var _area_display: AttackAreaDisplay = $AreaDisplay
 
@@ -70,6 +73,11 @@ func _start_rush() -> void:
 	state = State.RUSHING
 	cooldown_left = cooldown
 	_distance_left = _get_clear_distance()
+	# Cracks open along the line as the user rushes over it.
+	var distance := _distance_left + _get_front()
+	_trail = AttackEffect.slam_line(
+		user, user.global_transform, distance, width, _area_display.color, distance / speed, false
+	)
 
 
 func _rush(delta: float) -> void:
@@ -86,6 +94,9 @@ func _rush(delta: float) -> void:
 	if not targets.is_empty():
 		_stop()
 		_area_display.flash()
+		_trail.stop()
+		var front := user.global_position + forward * _get_front()
+		AttackEffect.slam_circle(user, front, impact_radius, _area_display.color)
 		return
 
 	user.global_position += forward * step

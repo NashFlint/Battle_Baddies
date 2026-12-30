@@ -54,3 +54,4 @@ func _fire() -> void:
 	user.get_parent().add_child(projectile)
 	projectile.global_position = global_position
 	projectile.reset_physics_interpolation()
+	AttackEffect.burst(user, global_position + projectile.velocity * 0.05, projectile.color, 8)

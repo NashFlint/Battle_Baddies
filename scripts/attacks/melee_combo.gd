@@ -13,6 +13,9 @@ enum State { READY, WINDUP, RECOVERY, END_DELAY }
 ## Share of normal move speed kept while swinging.
 @export_range(0.0, 1.0) var move_multiplier: float = 0.5
 
+## Height of the slice effect above the ground, in metres.
+@export var slice_height: float = 0.8
+
 var state := State.READY
 ## Index of the current or upcoming swing.
 var step := 0
@@ -126,6 +129,7 @@ func _finish_swing() -> void:
 func _hit() -> void:
 	var swing := swings[step]
 	_area_display.flash()
+	_show_slice(swing)
 
 	var sphere := SphereShape3D.new()
 	sphere.radius = swing.reach
@@ -136,3 +140,11 @@ func _hit() -> void:
 		to_target.y = 0.0
 		if rad_to_deg(forward.angle_to(to_target)) <= swing.arc / 2.0:
 			AttackQuery.damage(target, swing.damage)
+
+
+func _show_slice(swing: MeleeSwing) -> void:
+	var at := Transform3D(global_basis, owner.global_position + Vector3.UP * slice_height)
+	var direction := 1.0 if swing.right_to_left else -1.0
+	AttackEffect.slice(
+		owner, at, swing.reach, swing.arc, direction, _area_display.color, swing.slice_strength
+	)

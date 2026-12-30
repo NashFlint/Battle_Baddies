@@ -78,6 +78,7 @@ func _strike() -> void:
 	_strike_left = strike_time
 	cooldown_left = cooldown
 	_area_display.flash()
+	AttackEffect.slam_line(user, user.global_transform, length, width, area_color)
 
 	var box := BoxShape3D.new()
 	box.size = Vector3(width, 2.0, length)

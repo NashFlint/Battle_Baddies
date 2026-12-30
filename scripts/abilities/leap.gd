@@ -97,6 +97,7 @@ func _land() -> void:
 	state = State.IDLE
 	visual.position.y = 0.0
 	_area_display.flash()
+	AttackEffect.slam_circle(user, _landing, radius, _area_display.color)
 
 	var area := CylinderShape3D.new()
 	area.radius = radius
