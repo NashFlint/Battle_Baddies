@@ -16,8 +16,8 @@ enum State { IDLE, CHARGING, STRIKING }
 @export var width: float = 1.5
 @export var move_while_charging: bool = true
 @export var turn_while_charging: bool = true
-## Color of the area shown on the ground.
-@export var area_color: Color = Color.WHITE
+## Accent color of the area shown on the ground.
+@export var area_color: Color = Color(0.435, 0.941, 0.878)
 
 var state := State.IDLE
 

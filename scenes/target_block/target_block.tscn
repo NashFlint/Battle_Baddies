@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/target_block/target_block.gd" id="1_target"]
 [ext_resource type="Script" path="res://scripts/components/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/components/damage_flash.gd" id="flash"]
 
 [sub_resource type="StandardMaterial3D" id="block_material"]
 albedo_color = Color(0.8, 0.25, 0.2, 1)
@@ -28,6 +29,10 @@ shape = SubResource("block_shape")
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("2_health")
+
+[node name="DamageFlash" type="Node" parent="." node_paths=PackedStringArray("visual")]
+script = ExtResource("flash")
+visual = NodePath("../Mesh")
 
 [node name="HealthLabel" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)

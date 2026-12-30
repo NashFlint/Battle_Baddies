@@ -3,6 +3,7 @@ extends Node
 ## A single pool of health. Add as a child named "Health" to anything that can be hurt.
 
 signal changed(current: float, maximum: float)
+signal damaged(amount: float)
 signal died
 
 @export var max_health: float = 100.0
@@ -28,6 +29,7 @@ func take_damage(amount: float) -> void:
 		return
 	current = maxf(current - amount, 0.0)
 	changed.emit(current, max_health)
+	damaged.emit(amount)
 	if is_dead():
 		died.emit()
 

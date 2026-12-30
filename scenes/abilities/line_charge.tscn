@@ -10,4 +10,4 @@ cooldown = 5.0
 [node name="AreaDisplay" type="MeshInstance3D" parent="."]
 top_level = true
 script = ExtResource("2_display")
-color = Color(1, 0.15, 0.1, 1)
+color = Color(0.94, 0.38, 0.33, 1)
