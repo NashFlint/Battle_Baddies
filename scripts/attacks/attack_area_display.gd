@@ -4,14 +4,17 @@ extends MeshInstance3D
 ## Shapes start at this node and point along its facing direction.
 
 const ARC_SEGMENTS := 48
-const AIMING_COLOR := Color(1, 1, 1, 0.2)
-const FILL_COLOR := Color(1, 1, 1, 0.35)
-const HIT_COLOR := Color(1, 1, 1, 0.7)
+const AIMING_OPACITY := 0.2
+const FILL_OPACITY := 0.35
+const HIT_OPACITY := 0.7
+
+@export var color: Color = Color.WHITE
 
 var _material := StandardMaterial3D.new()
 var _flash_left := 0.0
 ## A second copy of the shape, stretched outward to show progress.
-var _fill := MeshInstance3D.new()
+var _fill: MeshInstance3D
+var _fill_material: StandardMaterial3D
 
 
 func _ready() -> void:
@@ -21,9 +24,9 @@ func _ready() -> void:
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	hide()
 
-	var fill_material := _material.duplicate() as StandardMaterial3D
-	fill_material.albedo_color = FILL_COLOR
-	_fill.material_override = fill_material
+	_fill = MeshInstance3D.new()
+	_fill_material = _material.duplicate()
+	_fill.material_override = _fill_material
 	_fill.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_fill.position.y = 0.01
 	_fill.hide()
@@ -65,7 +68,7 @@ func set_fill(amount: float) -> void:
 
 ## Lights the area up briefly as the attack hits, then hides it.
 func flash(duration: float = 0.1) -> void:
-	_material.albedo_color = HIT_COLOR
+	_material.albedo_color = Color(color, HIT_OPACITY)
 	_fill.hide()
 	_flash_left = duration
 
@@ -81,6 +84,7 @@ func _show_shape(outline: PackedVector3Array) -> void:
 	mesh = shape
 	_fill.mesh = shape
 	_fill.hide()
-	_material.albedo_color = AIMING_COLOR
+	_material.albedo_color = Color(color, AIMING_OPACITY)
+	_fill_material.albedo_color = Color(color, FILL_OPACITY)
 	_flash_left = 0.0
 	show()

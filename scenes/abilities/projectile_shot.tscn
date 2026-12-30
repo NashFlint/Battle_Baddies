@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/abilities/projectile_shot.gd" id="1_shot"]
+[ext_resource type="PackedScene" path="res://scenes/projectile/projectile.tscn" id="2_projectile"]
+
+[node name="ProjectileShot" type="Node3D"]
+script = ExtResource("1_shot")
+projectile_scene = ExtResource("2_projectile")
+cooldown = 2.0

@@ -115,26 +115,18 @@ func _update_landing() -> void:
 
 ## Moves along the ground until a wall, then slides along it.
 func _stop_at_walls(from: Vector3, motion: Vector3) -> Vector3:
-	const LIFT := Vector3(0, 0.05, 0)  # Keeps the floor from counting as a wall.
-	var mask := user.collision_mask
-	user.collision_mask = AttackQuery.WORLD_LAYER
-	var position_now := from
+	var spot := from
 	for i in 4:
 		if motion.length() < 0.001:
 			break
-		var test := PhysicsTestMotionParameters3D.new()
-		test.from = Transform3D(user.global_basis, position_now + LIFT)
-		test.motion = motion
-		var result := PhysicsTestMotionResult3D.new()
-		var blocked := PhysicsServer3D.body_test_motion(user.get_rid(), test, result)
-		position_now += result.get_travel() if blocked else motion
-		position_now.y = from.y
-		if not blocked:
-			break
-		motion = result.get_remainder().slide(result.get_collision_normal())
+		var wall := AttackQuery.test_walls(user, spot, motion)
+		if wall == null:
+			return spot + motion
+		spot += wall.get_travel()
+		spot.y = from.y
+		motion = wall.get_remainder().slide(wall.get_collision_normal())
 		motion.y = 0.0
-	user.collision_mask = mask
-	return position_now
+	return spot
 
 
 func _push_characters_aside() -> void:

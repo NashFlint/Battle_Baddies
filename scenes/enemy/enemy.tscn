@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/enemy/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="2_health"]
+[ext_resource type="PackedScene" path="res://scenes/abilities/overhead_strike.tscn" id="3_heavy"]
+[ext_resource type="PackedScene" path="res://scenes/abilities/line_charge.tscn" id="4_charge"]
+[ext_resource type="PackedScene" path="res://scenes/abilities/projectile_shot.tscn" id="5_shot"]
+[ext_resource type="PackedScene" path="res://scenes/ui/overhead_health_bar.tscn" id="6_bar"]
+
+[sub_resource type="StandardMaterial3D" id="body_material"]
+albedo_color = Color(0.8, 0.25, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="marker_material"]
+albedo_color = Color(1, 1, 1, 1)
+
+[sub_resource type="CapsuleMesh" id="body_mesh"]
+material = SubResource("body_material")
+radius = 0.5
+height = 2.0
+
+[sub_resource type="CapsuleShape3D" id="body_shape"]
+radius = 0.5
+height = 2.0
+
+[sub_resource type="BoxMesh" id="marker_mesh"]
+material = SubResource("marker_material")
+size = Vector3(0.2, 0.2, 0.5)
+
+[node name="Enemy" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_enemy")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("body_mesh")
+
+[node name="FacingMarker" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.6)
+mesh = SubResource("marker_mesh")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("body_shape")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+max_health = 400.0
+
+[node name="HeavyAttack" parent="." instance=ExtResource("3_heavy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+damage = 30.0
+charge_time = 1.0
+strike_time = 0.6
+length = 4.0
+width = 3.0
+move_while_charging = false
+turn_while_charging = false
+area_color = Color(1, 0.15, 0.1, 1)
+cooldown = 2.0
+
+[node name="Charge" parent="." instance=ExtResource("4_charge")]
+
+[node name="Projectile" parent="." instance=ExtResource("5_shot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="OverheadHealthBar" parent="." instance=ExtResource("6_bar")]

@@ -14,6 +14,10 @@ enum State { IDLE, CHARGING, STRIKING }
 @export var length: float = 6.0
 ## Width of the hit area, in metres.
 @export var width: float = 1.5
+@export var move_while_charging: bool = true
+@export var turn_while_charging: bool = true
+## Color of the area shown on the ground.
+@export var area_color: Color = Color.WHITE
 
 var state := State.IDLE
 
@@ -40,6 +44,7 @@ func _physics_process(delta: float) -> void:
 func press() -> void:
 	state = State.CHARGING
 	_charge = 0.0
+	_area_display.color = area_color
 	_area_display.show_rectangle(length, width)
 
 
@@ -48,11 +53,13 @@ func is_active() -> bool:
 
 
 func get_move_multiplier() -> float:
-	return 0.0 if state == State.STRIKING else 1.0
+	if state == State.STRIKING:
+		return 0.0
+	return 1.0 if move_while_charging else 0.0
 
 
 func locks_facing() -> bool:
-	return state == State.STRIKING
+	return state == State.STRIKING or (state == State.CHARGING and not turn_while_charging)
 
 
 func _strike() -> void:

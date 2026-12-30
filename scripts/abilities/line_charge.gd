@@ -1,0 +1,116 @@
+class_name LineCharge
+extends Ability
+## Marks a straight line on the ground, then rushes along it. Stops when it hits
+## a character or a wall.
+
+enum State { IDLE, WARNING, RUSHING, RECOVERING }
+
+@export var damage: float = 15.0
+## Seconds the line is shown before the rush starts.
+@export var warning_time: float = 0.8
+## Distance covered, in metres.
+@export var length: float = 9.0
+## Width of the marked line and of the hit, in metres.
+@export var width: float = 1.5
+## Rush speed in metres per second.
+@export var speed: float = 20.0
+## Seconds spent standing still after the rush.
+@export var recovery_time: float = 0.6
+
+var state := State.IDLE
+
+var _timer := 0.0
+var _distance_left := 0.0
+
+@onready var _area_display: AttackAreaDisplay = $AreaDisplay
+
+
+func _physics_process(delta: float) -> void:
+	super(delta)
+	_timer -= delta
+	var time_up := _timer < delta / 2.0
+	match state:
+		State.WARNING:
+			_place_display()
+			_area_display.set_fill(1.0 - _timer / warning_time)
+			if time_up:
+				_start_rush()
+		State.RUSHING:
+			_rush(delta)
+		State.RECOVERING:
+			if time_up:
+				state = State.IDLE
+
+
+func press() -> void:
+	state = State.WARNING
+	_timer = warning_time
+	_area_display.show_rectangle(_get_clear_distance() + _get_front(), width)
+	_place_display()
+	_area_display.reset_physics_interpolation()
+
+
+func is_active() -> bool:
+	return state != State.IDLE
+
+
+func get_move_multiplier() -> float:
+	return 0.0
+
+
+func locks_facing() -> bool:
+	return is_active()
+
+
+func controls_movement() -> bool:
+	return state == State.RUSHING
+
+
+func _start_rush() -> void:
+	state = State.RUSHING
+	cooldown_left = cooldown
+	_distance_left = _get_clear_distance()
+
+
+func _rush(delta: float) -> void:
+	var step := minf(speed * delta, _distance_left)
+	var forward := -user.global_basis.z
+
+	# Check the space about to be entered, so the user stops without overlapping.
+	var box := BoxShape3D.new()
+	box.size = Vector3(width, 2.0, _get_front() + step)
+	var center := user.global_transform.translated_local(Vector3(0, 1, -box.size.z / 2.0))
+	var targets := AttackQuery.find_characters(user, box, center)
+	for target in targets:
+		AttackQuery.damage(target, damage)
+	if not targets.is_empty():
+		_stop()
+		_area_display.flash()
+		return
+
+	user.global_position += forward * step
+	_distance_left -= step
+	if _distance_left <= 0.001:
+		_stop()
+		_area_display.hide()
+
+
+func _stop() -> void:
+	state = State.RECOVERING
+	_timer = recovery_time
+
+
+## The line stays put on the ground while the user rushes along it.
+func _place_display() -> void:
+	_area_display.global_transform = user.global_transform.translated(Vector3.UP * 0.05)
+
+
+func _get_clear_distance() -> float:
+	var motion := -user.global_basis.z * length
+	var wall := AttackQuery.test_walls(user, user.global_position, motion)
+	return wall.get_travel().length() if wall else length
+
+
+## Distance from the user's center to its front.
+func _get_front() -> float:
+	return 0.5

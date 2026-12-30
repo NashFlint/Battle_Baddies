@@ -1,16 +1,21 @@
 extends CanvasLayer
-## Freezes the game with a message when the player's health runs out, and
+## Freezes the game with a message when a character's health runs out, and
 ## restarts the fight on request. Keeps running while the game is paused.
 
-@export var player: Player
+@export var character: Node3D
+@export_multiline var message: String = ""
 
 
 func _ready() -> void:
 	hide()
-	Health.of(player).died.connect(_on_player_died)
+	$Message.text = message
+	Health.of(character).died.connect(_on_character_died)
 
 
-func _on_player_died() -> void:
+func _on_character_died() -> void:
+	# If both characters fall at once, only the first result is shown.
+	if get_tree().paused:
+		return
 	show()
 	get_tree().paused = true
 

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/overhead_health_bar.gd" id="1_bar"]
+
+[sub_resource type="StyleBoxFlat" id="background"]
+bg_color = Color(0.1, 0.1, 0.1, 1)
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+bg_color = Color(0.8, 0.25, 0.2, 1)
+
+[node name="OverheadHealthBar" type="CanvasLayer"]
+process_priority = 10
+layer = 0
+script = ExtResource("1_bar")
+
+[node name="Bar" type="ProgressBar" parent="."]
+custom_minimum_size = Vector2(100, 10)
+offset_right = 100.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("background")
+theme_override_styles/fill = SubResource("fill")
+step = 0.01
+value = 100.0
+show_percentage = false

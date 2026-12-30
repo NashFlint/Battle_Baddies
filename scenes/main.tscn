@@ -3,29 +3,33 @@
 [ext_resource type="PackedScene" path="res://scenes/arena/arena.tscn" id="1_arena"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="3_camera"]
-[ext_resource type="PackedScene" path="res://scenes/target_block/target_block.tscn" id="4_target"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy.tscn" id="4_enemy"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
-[ext_resource type="PackedScene" path="res://scenes/ui/defeat_screen.tscn" id="6_defeat"]
-[ext_resource type="Script" path="res://scripts/debug_damage.gd" id="7_debug"]
+[ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="6_end"]
 
 [node name="Main" type="Node3D"]
 
 [node name="Arena" parent="." instance=ExtResource("1_arena")]
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="Enemy" parent="." node_paths=PackedStringArray("target") instance=ExtResource("4_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+target = NodePath("../Player")
 
 [node name="CameraRig" parent="." node_paths=PackedStringArray("target") instance=ExtResource("3_camera")]
 target = NodePath("../Player")
 
-[node name="TargetBlock" parent="." instance=ExtResource("4_target")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
-
 [node name="Hud" parent="." node_paths=PackedStringArray("player") instance=ExtResource("5_hud")]
 player = NodePath("../Player")
 
-[node name="DefeatScreen" parent="." node_paths=PackedStringArray("player") instance=ExtResource("6_defeat")]
-player = NodePath("../Player")
+[node name="DefeatScreen" parent="." node_paths=PackedStringArray("character") instance=ExtResource("6_end")]
+character = NodePath("../Player")
+message = "Defeated
+Press R to restart"
 
-[node name="DebugDamage" type="Node" parent="." node_paths=PackedStringArray("player")]
-script = ExtResource("7_debug")
-player = NodePath("../Player")
+[node name="VictoryScreen" parent="." node_paths=PackedStringArray("character") instance=ExtResource("6_end")]
+character = NodePath("../Enemy")
+message = "Victory
+Press R to restart"

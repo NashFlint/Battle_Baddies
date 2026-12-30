@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/abilities/line_charge.gd" id="1_charge"]
+[ext_resource type="Script" path="res://scripts/attacks/attack_area_display.gd" id="2_display"]
+
+[node name="LineCharge" type="Node3D"]
+script = ExtResource("1_charge")
+cooldown = 5.0
+
+[node name="AreaDisplay" type="MeshInstance3D" parent="."]
+top_level = true
+script = ExtResource("2_display")
+color = Color(1, 0.15, 0.1, 1)
