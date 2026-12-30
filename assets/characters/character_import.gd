@@ -1,9 +1,11 @@
 @tool
 extends "res://assets/model_import.gd"
-## Also sets up swinging hair, using the settings VRoid stored for the character.
+## Also sets up swinging hair and loose clothes, using the settings VRoid stored for the character.
 
 ## VRoid gave the hair no weight, which left it floating after quick moves.
 const HAIR_WEIGHT := 0.6
+## Keeps skirts hanging down during quick moves.
+const SKIRT_WEIGHT := 2.0
 
 
 func _post_import(scene: Node) -> Object:
@@ -28,7 +30,7 @@ func _post_import(scene: Node) -> Object:
 		hair.set_end_bone_length(i, 0.05)
 		hair.set_stiffness(i, strand.stiffness)
 		hair.set_drag(i, strand.drag)
-		hair.set_gravity(i, HAIR_WEIGHT)
+		hair.set_gravity(i, SKIRT_WEIGHT if "Skirt" in strand.root else HAIR_WEIGHT)
 		hair.set_radius(i, strand.radius)
 		hair.set_enable_all_child_collisions(i, true)
 	for i in spec.colliders.size():

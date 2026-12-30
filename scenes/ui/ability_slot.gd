@@ -27,6 +27,10 @@ func _ready() -> void:
 	_icon.texture = icon
 
 
+func set_icon(texture: Texture2D) -> void:
+	_icon.texture = texture
+
+
 func setup(action: StringName, source: Node) -> void:
 	_source = source
 	_empty_image.hide()

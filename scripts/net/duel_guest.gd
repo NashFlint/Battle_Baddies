@@ -12,6 +12,8 @@ const REPEATED_INPUTS := 12
 ## How often to check whether the shown moment is too far in the past, in steps.
 const DELAY_CHECK := 20
 const MAX_WAITING_INPUTS := 120
+## Longest time to show the host's bullets ahead, in seconds.
+const MAX_DISPLAY_LEAD := 0.35
 
 var duel: Duel
 ## The moment being shown. Null until the first message arrives.
@@ -41,7 +43,7 @@ func _init(the_duel: Duel) -> void:
 	_guest_size = duel.guest.get_state_size()
 	duel.host.health.locked = true
 	duel.guest.health.locked = true
-	duel.guest.abilities[&"movement_ability"].push_mode = Leap.Push.NEVER
+	duel.guest.set_push_mode(Leap.Push.NEVER)
 
 
 func receive_snapshot(packet: PackedFloat32Array) -> void:
@@ -62,6 +64,8 @@ func step(delta: float) -> void:
 		_corrected_tick = _newest.tick
 		_correct()
 	_predict(delta)
+	var lead := _newest.tick - _view_tick + _waiting.size()
+	duel.host.ease_display_lead(minf(lead * delta, MAX_DISPLAY_LEAD))
 	duel.guest.ease_correction(delta)
 	_send_inputs()
 
@@ -134,9 +138,16 @@ func _correct() -> void:
 	var delta := 1.0 / Engine.physics_ticks_per_second
 	guest.set_state(_newest.guest_state)
 	Replay.active = true
+	var host := duel.host
+	var now := { position = host.global_position, layer = host.collision_layer }
 	for entry in _waiting:
+		# The opponent goes back to where it was when this input was first used.
+		host.global_position = entry.opponent.position
+		host.collision_layer = entry.opponent.layer
 		guest.simulate(_limit(entry), delta)
 		entry.state = guest.get_state()
+	host.global_position = now.position
+	host.collision_layer = now.layer
 	Replay.active = false
 	guest.refresh_displays()
 
@@ -187,6 +198,7 @@ func _predict(delta: float) -> void:
 	var entry := {
 		number = _input_number, input = duel.guest.read_input(), seen = _view_tick,
 		round_number = _newest.round_number,
+		opponent = { position = duel.host.global_position, layer = duel.host.collision_layer },
 	}
 	duel.guest.simulate(_limit(entry), delta)
 	entry.state = duel.guest.get_state()

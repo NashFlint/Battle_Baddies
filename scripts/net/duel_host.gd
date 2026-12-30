@@ -30,7 +30,7 @@ var _history: Dictionary[int, Dictionary] = {}
 
 func _init(the_duel: Duel) -> void:
 	duel = the_duel
-	duel.guest.abilities[&"movement_ability"].push_mode = Leap.Push.LATER
+	duel.guest.set_push_mode(Leap.Push.LATER)
 
 
 ## Reads a packet: the newest input number, then the newest inputs, latest first.
@@ -133,7 +133,8 @@ func _simulate_guest(entry: Dictionary, delta: float) -> void:
 	duel.guest.simulate(input, delta)
 	host.global_position = now.position
 	host.collision_layer = now.layer
-	(duel.guest.abilities[&"movement_ability"] as Leap).finish_push()
+	duel.guest.finish_push()
+	duel.guest.ease_display_lead(float(snapshot.tick - seen) * delta)
 
 
 func _update_rounds(delta: float) -> void:

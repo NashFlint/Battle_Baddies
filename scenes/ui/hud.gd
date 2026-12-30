@@ -2,8 +2,8 @@ extends CanvasLayer
 ## Shows the player's icon, attacks and health at the bottom middle of the screen.
 
 @export var player: Player
-## The picture shown next to the abilities.
-@export var portrait: Texture2D
+## Decides the portrait and the ability icons.
+@export var character: CharacterData
 
 ## Cuts off the health bar's filled image from the right as health drops.
 @onready var _health_fill: Control = %HealthFill
@@ -11,8 +11,14 @@ extends CanvasLayer
 
 
 func _ready() -> void:
-	if portrait:
-		$Layout/PlayerIcon/Portrait.texture = portrait
+	if character:
+		$Layout/PlayerIcon/Portrait.texture = character.icon
+		%BasicSlot.set_icon(character.basic_icon)
+		%StrongSlot.set_icon(character.strong_icon)
+		%MovementSlot.set_icon(character.movement_icon)
+	# A character that was swapped in for training gets ready after the HUD.
+	if not player.is_node_ready():
+		await player.ready
 	%BasicSlot.setup(&"basic_attack", player.basic_attack)
 	%StrongSlot.setup(&"strong_attack", player.abilities[&"strong_attack"])
 	%MovementSlot.setup(&"movement_ability", player.abilities[&"movement_ability"])

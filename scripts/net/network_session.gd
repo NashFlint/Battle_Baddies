@@ -19,7 +19,7 @@ signal snapshot_received(packet: PackedFloat32Array)
 ## The port the host has to open (UDP).
 const DEFAULT_PORT := 7777
 ## Both players need the same number. Raise it when online play changes.
-const VERSION := 1
+const VERSION := 2
 const JOIN_TIMEOUT := 10.0
 
 static var instance: NetworkSession

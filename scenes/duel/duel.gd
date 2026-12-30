@@ -13,7 +13,6 @@ enum Phase { WAITING, COUNTDOWN, FIGHT, ROUND_END, MATCH_END }
 @export var round_end_time: float = 2.5
 ## Color of the opponent's attack areas and effects.
 @export var opponent_color: Color = Color(0.94, 0.38, 0.33)
-@export var opponent_hurt_sound: AudioStream
 @export var opponent_health_bar: PackedScene
 @export var hud_scene: PackedScene
 @export var victory_music: AudioStream
@@ -48,7 +47,7 @@ func _ready() -> void:
 	$CameraRig.global_position = own.global_position
 	var hud := hud_scene.instantiate()
 	hud.player = own
-	hud.portrait = CharacterData.get_all()[_session.own_character].icon
+	hud.character = _get_own_data()
 	add_child(hud)
 
 	_session.connection_lost.connect(_on_connection_lost)
@@ -124,24 +123,23 @@ func get_last_result() -> int:
 	return 1 if (winner == 1) == (_host_side != null) else -1
 
 
+func _get_own_data() -> CharacterData:
+	return CharacterData.get_all()[_session.own_character]
+
+
 func _add_character(choice: int, is_host_character: bool) -> Player:
 	var player: Player = CharacterData.get_all()[choice].scene.instantiate()
 	player.is_driven = true
 	player.transform = ($HostStart if is_host_character else $GuestStart).transform
 	add_child(player)
-	# The players keep each other apart themselves. See Player.opponent.
-	player.collision_mask = AttackQuery.WORLD_LAYER
-	(player.abilities[&"movement_ability"] as Leap).ground_mask = AttackQuery.WORLD_LAYER
+	player.ignore_characters()
 	return player
 
 
 ## Gives the opponent red attacks and a health bar above the head.
 func _mark_as_opponent(player: Player) -> void:
-	for display: AttackAreaDisplay in player.find_children("*", "AttackAreaDisplay", true, false):
-		display.color = opponent_color
-	(player.abilities[&"strong_attack"] as OverheadStrike).area_color = opponent_color
-	(player.abilities[&"movement_ability"] as Leap).shows_aiming = false
-	player.get_node("HurtSound").sound = opponent_hurt_sound
+	player.set_as_opponent(opponent_color)
+	player.get_node("HurtSound").sound = _get_own_data().hit_sound
 	player.add_child(opponent_health_bar.instantiate())
 
 

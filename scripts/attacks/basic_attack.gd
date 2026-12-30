@@ -37,6 +37,11 @@ func refresh_display() -> void:
 	pass
 
 
+## Color of everything the attack shows.
+func set_color(_color: Color) -> void:
+	pass
+
+
 ## Asks for an attack. If one can't start yet, the request is remembered for
 ## the given number of seconds.
 func request(_remember_for: float = 0.0) -> void:

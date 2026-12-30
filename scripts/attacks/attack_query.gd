@@ -36,6 +36,41 @@ static func flat_distance(a: Vector3, b: Vector3) -> float:
 	return Vector2(a.x - b.x, a.z - b.z).length()
 
 
+## Returns the first character touching something round that moves in a straight line.
+static func find_first_on_path(
+	attacker: Node3D, from: Vector3, to: Vector3, radius: float
+) -> CharacterBody3D:
+	var hits := _find(attacker, func(spot: Vector3) -> bool:
+		return is_near_path(spot, from, to, radius + CHARACTER_RADIUS))
+	var first: CharacterBody3D = null
+	for body in hits:
+		if first == null or flat_distance(from, body.global_position) < flat_distance(from, first.global_position):
+			first = body
+	return first
+
+
+## True if a spot on the ground is closer to a line than a distance.
+static func is_near_path(spot: Vector3, from: Vector3, to: Vector3, distance: float) -> bool:
+	var flat := Vector2(spot.x, spot.z)
+	var start := Vector2(from.x, from.z)
+	var closest := Geometry2D.get_closest_point_to_segment(flat, start, Vector2(to.x, to.z))
+	return flat.distance_to(closest) < distance
+
+
+## How far something round can fly before it touches a wall.
+static func get_clear_distance(
+	from: Node3D, start: Vector3, direction: Vector3, longest: float, radius: float
+) -> float:
+	var shape := SphereShape3D.new()
+	shape.radius = radius
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = shape
+	query.transform = Transform3D(Basis.IDENTITY, start)
+	query.motion = direction * longest
+	query.collision_mask = WORLD_LAYER
+	return longest * from.get_world_3d().direct_space_state.cast_motion(query)[0]
+
+
 static func _find(attacker: Node3D, is_hit: Callable) -> Array[CharacterBody3D]:
 	var found: Array[CharacterBody3D] = []
 	for node in attacker.get_tree().get_nodes_in_group(GROUP):
@@ -71,6 +106,23 @@ static func test_walls(
 	var blocked := PhysicsServer3D.body_test_motion(body.get_rid(), test, result)
 	body.collision_mask = mask
 	return result if blocked else null
+
+
+## Moves a body along the ground until a wall, then slides along it. Returns where it
+## ends up, and ignores characters.
+static func slide_along_walls(body: CharacterBody3D, from: Vector3, motion: Vector3) -> Vector3:
+	var spot := from
+	for i in 4:
+		if motion.length() < 0.001:
+			break
+		var wall := test_walls(body, spot, motion)
+		if wall == null:
+			return spot + motion
+		spot += wall.get_travel()
+		spot.y = from.y
+		motion = wall.get_remainder().slide(wall.get_collision_normal())
+		motion.y = 0.0
+	return spot
 
 
 ## Damages a character if it has health.

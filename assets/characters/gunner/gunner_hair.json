@@ -1,0 +1,580 @@
+{
+ "hair": [
+  {
+   "root": "J_Sec_L_SkirtBack1_01",
+   "end": "J_Sec_L_SkirtBack2_end_01",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_L_SkirtFront1_01",
+   "end": "J_Sec_L_SkirtFront2_end_01",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_L_SkirtSide1_01",
+   "end": "J_Sec_L_SkirtSide2_end_01",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_R_SkirtBack1_01",
+   "end": "J_Sec_R_SkirtBack2_end_01",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_R_SkirtFront1_01",
+   "end": "J_Sec_R_SkirtFront2_end_01",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_R_SkirtSide1_01",
+   "end": "J_Sec_R_SkirtSide2_end_01",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_L_SkirtBack1_02",
+   "end": "J_Sec_L_SkirtBack2_end_02",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_L_SkirtFront1_02",
+   "end": "J_Sec_L_SkirtFront2_end_02",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_L_SkirtSide1_02",
+   "end": "J_Sec_L_SkirtSide2_end_02",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_R_SkirtBack1_02",
+   "end": "J_Sec_R_SkirtBack2_end_02",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_R_SkirtFront1_02",
+   "end": "J_Sec_R_SkirtFront2_end_02",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_R_SkirtSide1_02",
+   "end": "J_Sec_R_SkirtSide2_end_02",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_L_CoatSkirtBack_01",
+   "end": "J_Sec_L_CoatSkirtBack_end_01",
+   "stiffness": 0.75,
+   "drag": 0,
+   "radius": 0.0138183888
+  },
+  {
+   "root": "J_Sec_L_CoatSkirtFront_01",
+   "end": "J_Sec_L_CoatSkirtFront_end_01",
+   "stiffness": 0.75,
+   "drag": 0,
+   "radius": 0.0138183888
+  },
+  {
+   "root": "J_Sec_L_CoatSkirtSide1_01",
+   "end": "J_Sec_L_CoatSkirtSide2_end_01",
+   "stiffness": 0.75,
+   "drag": 0,
+   "radius": 0.0138183888
+  },
+  {
+   "root": "J_Sec_R_CoatSkirtBack_01",
+   "end": "J_Sec_R_CoatSkirtBack_end_01",
+   "stiffness": 0.75,
+   "drag": 0,
+   "radius": 0.0138183888
+  },
+  {
+   "root": "J_Sec_R_CoatSkirtFront_01",
+   "end": "J_Sec_R_CoatSkirtFront_end_01",
+   "stiffness": 0.75,
+   "drag": 0,
+   "radius": 0.0138183888
+  },
+  {
+   "root": "J_Sec_R_CoatSkirtSide1_01",
+   "end": "J_Sec_R_CoatSkirtSide2_end_01",
+   "stiffness": 0.75,
+   "drag": 0,
+   "radius": 0.0138183888
+  },
+  {
+   "root": "J_Sec_L_CoatSkirtBack_02",
+   "end": "J_Sec_L_CoatSkirtBack_end_02",
+   "stiffness": 0.75,
+   "drag": 0,
+   "radius": 0.0138183888
+  },
+  {
+   "root": "J_Sec_L_CoatSkirtFront_02",
+   "end": "J_Sec_L_CoatSkirtFront_end_02",
+   "stiffness": 0.75,
+   "drag": 0,
+   "radius": 0.0138183888
+  },
+  {
+   "root": "J_Sec_L_CoatSkirtSide1_02",
+   "end": "J_Sec_L_CoatSkirtSide2_end_02",
+   "stiffness": 0.75,
+   "drag": 0,
+   "radius": 0.0138183888
+  },
+  {
+   "root": "J_Sec_R_CoatSkirtBack_02",
+   "end": "J_Sec_R_CoatSkirtBack_end_02",
+   "stiffness": 0.75,
+   "drag": 0,
+   "radius": 0.0138183888
+  },
+  {
+   "root": "J_Sec_R_CoatSkirtFront_02",
+   "end": "J_Sec_R_CoatSkirtFront_end_02",
+   "stiffness": 0.75,
+   "drag": 0,
+   "radius": 0.0138183888
+  },
+  {
+   "root": "J_Sec_R_CoatSkirtSide1_02",
+   "end": "J_Sec_R_CoatSkirtSide2_end_02",
+   "stiffness": 0.75,
+   "drag": 0,
+   "radius": 0.0138183888
+  },
+  {
+   "root": "J_Sec_L_SkirtBack1_03",
+   "end": "J_Sec_L_SkirtBack2_end_03",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_L_SkirtFront1_03",
+   "end": "J_Sec_L_SkirtFront2_end_03",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_L_SkirtSide1_03",
+   "end": "J_Sec_L_SkirtSide2_end_03",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_R_SkirtBack1_03",
+   "end": "J_Sec_R_SkirtBack2_end_03",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_R_SkirtFront1_03",
+   "end": "J_Sec_R_SkirtFront2_end_03",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_R_SkirtSide1_03",
+   "end": "J_Sec_R_SkirtSide2_end_03",
+   "stiffness": 0.5,
+   "drag": 0.05,
+   "radius": 0.0202004947
+  },
+  {
+   "root": "J_Sec_Hair1_01",
+   "end": "J_Sec_Hair3_01",
+   "stiffness": 0.804598331,
+   "drag": 0.4,
+   "radius": 0.00351927476
+  },
+  {
+   "root": "J_Sec_Hair1_02",
+   "end": "J_Sec_Hair3_02",
+   "stiffness": 0.7992096,
+   "drag": 0.4,
+   "radius": 0.002968136
+  },
+  {
+   "root": "J_Sec_Hair1_03",
+   "end": "J_Sec_Hair3_03",
+   "stiffness": 0.8027737,
+   "drag": 0.4,
+   "radius": 0.002704755
+  },
+  {
+   "root": "J_Sec_Hair1_04",
+   "end": "J_Sec_Hair3_04",
+   "stiffness": 0.7989879,
+   "drag": 0.4,
+   "radius": 0.003574138
+  },
+  {
+   "root": "J_Sec_Hair1_05",
+   "end": "J_Sec_Hair3_05",
+   "stiffness": 0.8013924,
+   "drag": 0.4,
+   "radius": 0.00330466335
+  },
+  {
+   "root": "J_Sec_Hair1_07",
+   "end": "J_Sec_Hair3_07",
+   "stiffness": 0.795048356,
+   "drag": 0.4,
+   "radius": 0.001361045
+  },
+  {
+   "root": "J_Sec_Hair1_06",
+   "end": "J_Sec_Hair3_06",
+   "stiffness": 0.804167151,
+   "drag": 0.4,
+   "radius": 0.007149952
+  },
+  {
+   "root": "J_Sec_Hair1_08",
+   "end": "J_Sec_Hair3_08",
+   "stiffness": 0.804165661,
+   "drag": 0.4,
+   "radius": 0.007149971
+  },
+  {
+   "root": "J_Sec_Hair1_09",
+   "end": "J_Sec_Hair3_09",
+   "stiffness": 0.8125,
+   "drag": 0.4,
+   "radius": 0.00142998516
+  },
+  {
+   "root": "J_Sec_Hair1_10",
+   "end": "J_Sec_Hair3_10",
+   "stiffness": 0.8,
+   "drag": 0.4,
+   "radius": 0.00714995572
+  },
+  {
+   "root": "J_Sec_Hair1_11",
+   "end": "J_Sec_Hair3_11",
+   "stiffness": 0.8208333,
+   "drag": 0.4,
+   "radius": 0.00142998667
+  },
+  {
+   "root": "J_Sec_Hair1_12",
+   "end": "J_Sec_Hair3_12",
+   "stiffness": 0.8375,
+   "drag": 0.4,
+   "radius": 0.00142998609
+  },
+  {
+   "root": "J_Sec_Hair1_13",
+   "end": "J_Sec_Hair3_13",
+   "stiffness": 0.941666663,
+   "drag": 0.4,
+   "radius": 0.00142998551
+  },
+  {
+   "root": "J_Sec_Hair1_14",
+   "end": "J_Sec_Hair3_14",
+   "stiffness": 0.9458333,
+   "drag": 0.4,
+   "radius": 0.00142998586
+  },
+  {
+   "root": "J_Sec_Hair1_15",
+   "end": "J_Sec_Hair3_15",
+   "stiffness": 0.9458333,
+   "drag": 0.4,
+   "radius": 0.001429986
+  },
+  {
+   "root": "J_Sec_Hair1_16",
+   "end": "J_Sec_Hair3_16",
+   "stiffness": 0.8541667,
+   "drag": 0.4,
+   "radius": 0.007149927
+  }
+ ],
+ "colliders": [
+  {
+   "bone": "J_Bip_C_Spine",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.10786926
+  },
+  {
+   "bone": "J_Bip_C_UpperChest",
+   "offset": [
+    0,
+    0,
+    0.008989104
+   ],
+   "radius": 0.08989105
+  },
+  {
+   "bone": "J_Bip_C_UpperChest",
+   "offset": [
+    0.0449455231,
+    0.0584291779,
+    -0.008989104
+   ],
+   "radius": 0.06292373
+  },
+  {
+   "bone": "J_Bip_C_UpperChest",
+   "offset": [
+    -0.0449455231,
+    0.0584291779,
+    -0.008989104
+   ],
+   "radius": 0.06292373
+  },
+  {
+   "bone": "J_Bip_C_Neck",
+   "offset": [
+    0,
+    0.0269673131,
+    0.0116858361
+   ],
+   "radius": 0.0449455231
+  },
+  {
+   "bone": "J_Bip_C_Head",
+   "offset": [
+    0,
+    0.09516002,
+    -0.0137030426
+   ],
+   "radius": 0.09516002
+  },
+  {
+   "bone": "J_Bip_L_UpperArm",
+   "offset": [
+    0,
+    -0.008989106,
+    0
+   ],
+   "radius": 0.0449455343
+  },
+  {
+   "bone": "J_Bip_L_UpperArm",
+   "offset": [
+    0.0674183,
+    -0.008989106,
+    0
+   ],
+   "radius": 0.0449455343
+  },
+  {
+   "bone": "J_Bip_L_UpperArm",
+   "offset": [
+    0.1348366,
+    -0.008989106,
+    0
+   ],
+   "radius": 0.0449455343
+  },
+  {
+   "bone": "J_Bip_L_LowerArm",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.0269673187
+  },
+  {
+   "bone": "J_Bip_L_LowerArm",
+   "offset": [
+    0.0449455343,
+    0,
+    0
+   ],
+   "radius": 0.0314618722
+  },
+  {
+   "bone": "J_Bip_L_LowerArm",
+   "offset": [
+    0.08989107,
+    0,
+    0
+   ],
+   "radius": 0.0269673187
+  },
+  {
+   "bone": "J_Bip_L_LowerArm",
+   "offset": [
+    0.1348366,
+    0,
+    0
+   ],
+   "radius": 0.0269673187
+  },
+  {
+   "bone": "J_Bip_L_Hand",
+   "offset": [
+    0.0180732477,
+    0,
+    0
+   ],
+   "radius": 0.02710987
+  },
+  {
+   "bone": "J_Bip_R_UpperArm",
+   "offset": [
+    0,
+    -0.008989106,
+    0
+   ],
+   "radius": 0.0449455343
+  },
+  {
+   "bone": "J_Bip_R_UpperArm",
+   "offset": [
+    -0.0674183,
+    -0.008989106,
+    0
+   ],
+   "radius": 0.0449455343
+  },
+  {
+   "bone": "J_Bip_R_UpperArm",
+   "offset": [
+    -0.1348366,
+    -0.008989106,
+    0
+   ],
+   "radius": 0.0449455343
+  },
+  {
+   "bone": "J_Bip_R_LowerArm",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.0269673187
+  },
+  {
+   "bone": "J_Bip_R_LowerArm",
+   "offset": [
+    -0.0449455343,
+    0,
+    0
+   ],
+   "radius": 0.0314618722
+  },
+  {
+   "bone": "J_Bip_R_LowerArm",
+   "offset": [
+    -0.08989107,
+    0,
+    0
+   ],
+   "radius": 0.0269673187
+  },
+  {
+   "bone": "J_Bip_R_LowerArm",
+   "offset": [
+    -0.1348366,
+    0,
+    0
+   ],
+   "radius": 0.0269673187
+  },
+  {
+   "bone": "J_Bip_R_Hand",
+   "offset": [
+    -0.0180732477,
+    0,
+    0
+   ],
+   "radius": 0.02710987
+  },
+  {
+   "bone": "J_Bip_L_UpperLeg",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.0728117451
+  },
+  {
+   "bone": "J_Bip_L_UpperLeg",
+   "offset": [
+    0,
+    -0.107869245,
+    0
+   ],
+   "radius": 0.0728117451
+  },
+  {
+   "bone": "J_Bip_L_UpperLeg",
+   "offset": [
+    0,
+    -0.197760284,
+    0
+   ],
+   "radius": 0.0728117451
+  },
+  {
+   "bone": "J_Bip_R_UpperLeg",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.0728117451
+  },
+  {
+   "bone": "J_Bip_R_UpperLeg",
+   "offset": [
+    0,
+    -0.107869245,
+    0
+   ],
+   "radius": 0.0728117451
+  },
+  {
+   "bone": "J_Bip_R_UpperLeg",
+   "offset": [
+    0,
+    -0.197760284,
+    0
+   ],
+   "radius": 0.0728117451
+  }
+ ]
+}

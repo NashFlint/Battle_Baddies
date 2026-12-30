@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/components/hurt_sound.gd" id="hurt_sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/player_hurt.tres" id="snd_player_hurt"]
+[ext_resource type="AudioStream" path="res://assets/audio/footstep.tres" id="snd_footstep"]
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/components/damage_flash.gd" id="flash"]
+[ext_resource type="PackedScene" path="res://scenes/attacks/pistol_burst.tscn" id="3_attack"]
+[ext_resource type="PackedScene" path="res://scenes/abilities/aimed_shot.tscn" id="4_shot"]
+[ext_resource type="PackedScene" path="res://scenes/abilities/dash.tscn" id="5_dash"]
+[ext_resource type="PackedScene" path="res://scenes/player/gunner_model.tscn" id="model"]
+
+[sub_resource type="CapsuleShape3D" id="body_shape"]
+radius = 0.5
+height = 2.0
+
+[node name="Player" type="CharacterBody3D" groups=["characters"]]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_player")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="GunnerModel" parent="Visual" node_paths=PackedStringArray("user", "burst", "heavy_shot", "dash") instance=ExtResource("model")]
+transform = Transform3D(-1.6875, 0, 0, 0, 1.6875, 0, 0, 0, -1.6875, 0, 0, 0)
+user = NodePath("../..")
+burst = NodePath("../../BasicAttack")
+heavy_shot = NodePath("../../StrongAttack")
+dash = NodePath("../../MovementAbility")
+footstep_sound = ExtResource("snd_footstep")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("body_shape")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+
+[node name="DamageFlash" type="Node" parent="." node_paths=PackedStringArray("visual")]
+script = ExtResource("flash")
+visual = NodePath("../Visual")
+
+[node name="HurtSound" type="Node" parent="."]
+script = ExtResource("hurt_sound")
+sound = ExtResource("snd_player_hurt")
+
+[node name="BasicAttack" parent="." instance=ExtResource("3_attack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="StrongAttack" parent="." instance=ExtResource("4_shot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="MovementAbility" parent="." instance=ExtResource("5_dash")]
+
+[node name="Bullets" parent="BasicAttack" index="0" node_paths=PackedStringArray("muzzles")]
+muzzles = [NodePath("../../Visual/GunnerModel/RightHand/Muzzle"), NodePath("../../Visual/GunnerModel/LeftHand/Muzzle")]
+
+[node name="Bullets" parent="StrongAttack" index="0" node_paths=PackedStringArray("muzzles")]
+muzzles = [NodePath("../../Visual/GunnerModel/RightHand/Muzzle")]
+
+[editable path="BasicAttack"]
+[editable path="StrongAttack"]

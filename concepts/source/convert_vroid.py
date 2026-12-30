@@ -7,15 +7,18 @@ b = src.read_bytes(); n = struct.unpack_from("<I", b, 12)[0]
 j = json.loads(b[20:20 + n]); data = b[28 + n:]
 view = lambda i: data[j["bufferViews"][i].get("byteOffset", 0):][:j["bufferViews"][i]["byteLength"]]
 NAMES = {"FaceMouth": "mouth", "EyeIris": "eye_iris", "EyeHighlight": "eye_highlight", "Face_00_SKIN": "face", "EyeWhite": "eye_white",
-         "FaceBrow": "brows", "FaceEyeline": "eyeline", "Body_00_SKIN": "skin", "Onepiece": "outfit", "Shoes": "shoes", "HAIR": "hair"}
-OUTLINED = ("face", "skin", "outfit", "shoes", "hair")
+         "FaceBrow": "brows", "FaceEyeline": "eyeline", "Body_00_SKIN": "skin", "HairBack": "hair_back",
+         "002_03_Tops_01_CLOTH_01": "robe", "002_03_Tops_01_CLOTH_02": "robe_lining", "002_03_Tops_01_CLOTH_03": "ribbon",
+         "007_01_Tops_01_CLOTH_01": "jacket", "007_01_Tops_01_CLOTH_02": "jacket_trim", "Shoes_01_CLOTH_02": "boot_cuffs", "Onepiece": "outfit", "Shoes": "shoes", "HAIR": "hair"}
+OUTLINED = ("face", "skin", "outfit", "shoes", "hair", "robe", "jacket", "boot_cuffs")
+SWINGS = ("Hair", "Skirt", "TopsUpperArm")  # hair, skirts and wide sleeves
 srgb = lambda c: 12.92 * c if c <= .0031308 else 1.055 * c ** (1 / 2.4) - .055
 for m in j["materials"]:
     k = next(v for q, v in NAMES.items() if q in m["name"]); t = m["extensions"]["VRMC_materials_mtoon"]
     tex = j["textures"][m["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"]
     (out / "textures" / f"{k}.png").write_bytes(view(j["images"][tex]["bufferView"]))
     shade = [srgb(c) for c in t["shadeColorFactor"]]
-    if k == "hair": shade = [0.62, 0.66, 0.82]  # VRoid gives hair no shadow at all
+    if k.startswith("hair"): shade = [0.62, 0.66, 0.82]  # VRoid gives hair no shadow at all
     line = k in OUTLINED; face = t["shadingShiftFactor"] > 0.5
     s = f'''[gd_resource type="ShaderMaterial" format=3]
 
@@ -58,8 +61,19 @@ for me in j["meshes"]:
     for prim in me["primitives"]:
         if j["materials"][prim["material"]]["name"] == "skin": hide_feet(prim, 0.082)
 springs = j["extensions"]["VRMC_springBone"]; N = j["nodes"]
-spec = dict(hair=[dict(root=N[s["joints"][0]["node"]]["name"], end=N[s["joints"][-2]["node"]]["name"], stiffness=s["joints"][0]["stiffness"], drag=s["joints"][0]["dragForce"], radius=s["joints"][0]["hitRadius"]) for s in springs["springs"] if s["name"] == "Hair"],
-            colliders=[dict(bone=N[c["node"]]["name"], offset=c["shape"]["sphere"]["offset"], radius=c["shape"]["sphere"]["radius"]) for c in springs["colliders"]])
+
+
+def balls(c):
+    """A collider as one or more balls. Long ones become a row of balls."""
+    bone = N[c["node"]]["name"]; shape = c["shape"]
+    if "sphere" in shape: return [dict(bone=bone, offset=shape["sphere"]["offset"], radius=shape["sphere"]["radius"])]
+    a, z, r = shape["capsule"]["offset"], shape["capsule"]["tail"], shape["capsule"]["radius"]
+    count = max(2, round(sum((q - p) ** 2 for p, q in zip(a, z)) ** 0.5 / r) + 1)
+    return [dict(bone=bone, offset=[p + (q - p) * i / (count - 1) for p, q in zip(a, z)], radius=r) for i in range(count)]
+
+
+spec = dict(hair=[dict(root=N[s["joints"][0]["node"]]["name"], end=N[s["joints"][-2]["node"]]["name"], stiffness=s["joints"][0]["stiffness"], drag=s["joints"][0]["dragForce"], radius=s["joints"][0]["hitRadius"]) for s in springs["springs"] if s["name"] in SWINGS],
+            colliders=[ball for c in springs["colliders"] for ball in balls(c)])
 (out / f"{name}_hair.json").write_text(json.dumps(spec, indent=1), encoding="utf-8")
 for k in ("images", "textures", "samplers", "extensions", "extensionsUsed", "extensionsRequired"): j.pop(k, None)
 buf, views, remap = bytearray(), [], {}

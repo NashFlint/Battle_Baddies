@@ -49,6 +49,11 @@ func _init() -> void:
 	state_size = 11
 
 
+func set_as_opponent(color: Color) -> void:
+	_area_display.color = color
+	shows_aiming = false
+
+
 func get_state() -> PackedFloat32Array:
 	return [
 		state, _start.x, _start.y, _start.z, _landing.x, _landing.y, _landing.z,
@@ -196,28 +201,12 @@ func _update_height() -> void:
 func _update_landing() -> void:
 	var offset := aim_point - user.global_position
 	offset.y = 0.0
-	_landing = _stop_at_walls(user.global_position, offset.limit_length(max_range))
+	_landing = AttackQuery.slide_along_walls(user, user.global_position, offset.limit_length(max_range))
 	_place_display()
 
 
 func _place_display() -> void:
 	_area_display.global_position = _landing + Vector3.UP * 0.05
-
-
-## Moves along the ground until a wall, then slides along it.
-func _stop_at_walls(from: Vector3, motion: Vector3) -> Vector3:
-	var spot := from
-	for i in 4:
-		if motion.length() < 0.001:
-			break
-		var wall := AttackQuery.test_walls(user, spot, motion)
-		if wall == null:
-			return spot + motion
-		spot += wall.get_travel()
-		spot.y = from.y
-		motion = wall.get_remainder().slide(wall.get_collision_normal())
-		motion.y = 0.0
-	return spot
 
 
 func _push_characters_aside() -> void:

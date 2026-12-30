@@ -70,6 +70,10 @@ func refresh_display() -> void:
 	_area_display.set_fill(_charge / charge_time)
 
 
+func set_as_opponent(color: Color) -> void:
+	area_color = color
+
+
 func tick(delta: float) -> void:
 	super(delta)
 	match state:

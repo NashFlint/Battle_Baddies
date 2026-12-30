@@ -32,6 +32,8 @@ var _active_action: StringName
 var opponent: Player = null
 ## Set when an online duel moves this player forward instead of the player itself.
 var is_driven := false
+## Seconds by which an opponent's bullets are shown ahead, to make up for lag.
+var display_lead := 0.0
 
 var _previous_buttons := 0
 ## Hides small corrections by moving only the visible model, then easing it back.
@@ -202,6 +204,39 @@ func refresh_displays() -> void:
 	basic_attack.refresh_display()
 	for ability: Ability in abilities.values():
 		ability.refresh_display()
+
+
+## Changes the look of all attacks to that of an opponent.
+func set_as_opponent(color: Color) -> void:
+	basic_attack.set_color(color)
+	for ability: Ability in abilities.values():
+		ability.set_as_opponent(color)
+
+
+## Decides when landing from a leap pushes others aside, if this character can leap.
+func set_push_mode(mode: Leap.Push) -> void:
+	for ability in abilities.values():
+		if ability is Leap:
+			ability.push_mode = mode
+
+
+func finish_push() -> void:
+	for ability in abilities.values():
+		if ability is Leap:
+			ability.finish_push()
+
+
+## Stops the physics engine from keeping characters apart. See opponent.
+func ignore_characters() -> void:
+	collision_mask = AttackQuery.WORLD_LAYER
+	for ability in abilities.values():
+		if ability is Leap:
+			ability.ground_mask = AttackQuery.WORLD_LAYER
+
+
+## Moves the displayed bullets toward a new lead without a visible jump.
+func ease_display_lead(goal: float) -> void:
+	display_lead = move_toward(display_lead, goal, 0.004)
 
 
 ## Shifts only the visible model. It eases back over the next moments.

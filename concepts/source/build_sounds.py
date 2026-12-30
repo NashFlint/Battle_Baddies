@@ -106,3 +106,15 @@ save("jump", mix([("swish:9", 1, {"pitch": 0.45}), ("ken:cloth1", 0.35)], 0.5), 
 save("ability_ready", mix([("ui:interface2", 0.8, {"pitch": 1.2}), ("sfx:bell_02", 0.3)], 0.5), -24)
 for i, step in enumerate(["00", "01", "02", "03", "07", "08"], 1):
     save("footstep_%d" % i, mix([("foot:" + step, 1)], 0.25), -27)
+
+# The pistol character.
+for i, (crack, body) in enumerate([("shot_01", "bang_05"), ("shot_02", "bang_06"), ("shot_03", "bang_07")], 1):
+    save("pistol_shot_%d" % i, mix([("bang:" + crack, 1, {"pitch": 1.15}), ("bang:" + body, 0.35, {"pitch": 1.3}), ("ken:metalClick", 0.12, {"at": 0.02})], 0.35), -16)
+save("heavy_aim", mix([("ken:metalLatch", 1, {"pitch": 0.9}), ("sfx:metal_03", 0.3, {"at": 0.12, "pitch": 1.2})], 0.4), -19)
+save("heavy_shot", mix([("bang:cannon_02", 1, {"pitch": 1.1}), ("bang:shot_01", 0.8, {"pitch": 0.6}), ("sfx:gong_01", 0.12, {"pitch": 1.6})], 0.9), -11)
+save("reload", mix([("ken:metalClick", 0.9, {"at": 0.10}), ("ken:metalLatch", 0.7, {"at": 0.48, "pitch": 1.1}), ("ken:metalLatch", 0.7, {"at": 0.62, "pitch": 1.2}), ("ken:metalClick", 1, {"at": 1.02, "pitch": 0.85}), ("ken:handleSmallLeather", 0.4, {"at": 0.30})], 1.25), -22)
+save("dash", mix([("swish:9", 1, {"pitch": 0.6}), ("swish:4", 0.6, {"pitch": 0.4}), ("ken:cloth2", 0.35)], 0.45), -15)
+for i, (thud, body) in enumerate([("hit_01", "wood_hit_01"), ("hit_04", "hit_08"), ("hit_02", "wood_hit_03")], 1):
+    save("bullet_hit_%d" % i, mix([("brk:" + thud, 1, {"pitch": 1.25}), ("brk:" + body, 0.5, {"pitch": 1.1})], 0.3), -15)
+for i, (rock, ring) in enumerate([("rock_hit_01", "metal_hit_02"), ("rock_falling_02", "metal_hit_04")], 1):
+    save("bullet_wall_%d" % i, mix([("brk:" + rock, 1, {"pitch": 1.3}), ("brk:" + ring, 0.25, {"pitch": 1.5})], 0.3), -20)

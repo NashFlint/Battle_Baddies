@@ -5,6 +5,7 @@ extends Resource
 
 const PATHS: Array[String] = [
 	"res://assets/characters/player/character.tres",
+	"res://assets/characters/gunner/character.tres",
 ]
 
 ## The character picked for training, as a position in the list.
@@ -16,6 +17,12 @@ static var training_choice := 0
 ## Shown on the select button and in the HUD.
 @export var icon: Texture2D
 @export var scene: PackedScene
+## What it sounds like when this character's attacks hit someone.
+@export var hit_sound: AudioStream
+@export_group("HUD icons")
+@export var basic_icon: Texture2D
+@export var strong_icon: Texture2D
+@export var movement_icon: Texture2D
 
 
 static func get_all() -> Array[CharacterData]:

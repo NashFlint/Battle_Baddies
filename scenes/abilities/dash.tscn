@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/abilities/dash.gd" id="1_dash"]
+[ext_resource type="AudioStream" path="res://assets/audio/dash.tres" id="2_sound"]
+[ext_resource type="Script" path="res://scripts/attacks/attack_area_display.gd" id="3_display"]
+
+[node name="Dash" type="Node3D"]
+script = ExtResource("1_dash")
+dash_sound = ExtResource("2_sound")
+
+[node name="AreaDisplay" type="MeshInstance3D" parent="."]
+top_level = true
+script = ExtResource("3_display")

@@ -6,6 +6,7 @@ extends Node3D
 const SLICE := preload("res://assets/shaders/slice.gdshader")
 const SLAM := preload("res://assets/shaders/slam.gdshader")
 const SHARDS := preload("res://assets/shaders/shards.gdshader")
+const DASH := preload("res://assets/shaders/dash.gdshader")
 const GLOW := preload("res://assets/shaders/glow.gdshader")
 
 ## Keeps effects above the floor and the attack area display.
@@ -19,7 +20,10 @@ var _time := 0.0
 var _travel := 0.1
 var _lifetime := 1.0
 var _is_slice := false
+var _is_flash := false
 var _stopped_at := -1.0
+## Seconds to disappear at the end.
+var _fade_time := CRACK_TIME
 
 
 ## A crescent in front of an attacker. Direction is 1 for right to left and -1 for
@@ -91,6 +95,48 @@ static func burst(attacker: Node3D, at: Vector3, color: Color, amount: int = 14)
 	return effect
 
 
+## A short star-shaped flash at the end of a gun, pointing forward.
+static func muzzle_flash(attacker: Node3D, at: Transform3D, size: float, color: Color) -> AttackEffect:
+	var effect := _create(attacker, at, 0.07, 0.0)
+	effect._is_flash = true
+	# One long spike forward and four short ones to the sides.
+	var spikes: Array[Vector3] = [Vector3(0, 0, -1)]
+	for i in 4:
+		spikes.append(Vector3(0, 0.5, -0.15).rotated(Vector3.BACK, (i + 0.5) * TAU / 4.0 + randf_range(-0.3, 0.3)))
+	for spike in spikes:
+		var cone := CylinderMesh.new()
+		cone.top_radius = 0.0
+		cone.bottom_radius = size * 0.14
+		cone.height = size * spike.length()
+		cone.radial_segments = 6
+		cone.rings = 1
+		effect._add_mesh(cone, GLOW, color)
+		var material: ShaderMaterial = effect._materials.back()
+		material.set_shader_parameter(&"color", color.lerp(Color.WHITE, 0.5))
+		material.set_shader_parameter(&"strength", 1.8)
+		var model: Node3D = effect.get_child(-1)
+		model.basis = Basis(Quaternion(Vector3.UP, spike.normalized()))
+		model.position = spike * size / 2.0
+	return effect
+
+
+## Streaks along the ground from the start to the end of a dash.
+static func dash_trail(
+	attacker: Node3D, from: Vector3, to: Vector3, color: Color, travel: float
+) -> AttackEffect:
+	var length := from.distance_to(to)
+	if length < 0.1:
+		return null
+	var at := Transform3D(Basis.IDENTITY, from).looking_at(to, Vector3.UP)
+	var effect := _create(attacker, at, travel + 0.3, travel)
+	effect._fade_time = 0.3
+	for height: float in [0.15, 0.9, 1.7]:
+		effect._add_plane(DASH, Vector2(1.3, length), Vector3(0, 0, -length / 2.0), color)
+		effect.get_child(-1).position.y = height
+	effect._update()
+	return effect
+
+
 ## Ends a travelling shockwave early, for example when a charge hits something.
 func stop() -> void:
 	if _time < _travel:
@@ -114,6 +160,9 @@ func _process(delta: float) -> void:
 
 func _update() -> void:
 	var values := {}
+	if _is_flash:
+		scale = Vector3.ONE * lerpf(1.0, 0.4, _time / _lifetime)
+		return
 	if _is_slice:
 		# The blade is already in front of the attacker at the moment of the hit.
 		var share := _time / _lifetime
@@ -123,7 +172,7 @@ func _update() -> void:
 		values[&"time"] = _time
 		values[&"travel"] = _travel
 		values[&"front"] = _stopped_at if _stopped_at >= 0.0 else _time / _travel
-		values[&"fade"] = clampf((_time - _lifetime + CRACK_TIME) / CRACK_TIME, 0.0, 1.0)
+		values[&"fade"] = clampf((_time - _lifetime + _fade_time) / _fade_time, 0.0, 1.0)
 	for material in _materials:
 		for value in values:
 			material.set_shader_parameter(value, values[value])

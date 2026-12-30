@@ -8,14 +8,12 @@
 [ext_resource type="PackedScene" path="res://scenes/audio/soundtrack.tscn" id="soundtrack"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/overhead_health_bar.tscn" id="bar"]
-[ext_resource type="AudioStream" path="res://assets/audio/blade_hit.tres" id="hit"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/victory.ogg" id="victory"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/defeat.ogg" id="defeat"]
 [ext_resource type="Theme" path="res://assets/ui/celestial/menu_theme.tres" id="theme"]
 
 [node name="Duel" type="Node3D"]
 script = ExtResource("duel")
-opponent_hurt_sound = ExtResource("hit")
 opponent_health_bar = ExtResource("bar")
 hud_scene = ExtResource("hud")
 victory_music = ExtResource("victory")

@@ -39,6 +39,11 @@ func refresh_display() -> void:
 	pass
 
 
+## Changes how it looks when an opponent uses it, starting with its color.
+func set_as_opponent(_color: Color) -> void:
+	pass
+
+
 ## Moves the ability forward in time. Players call this themselves, so that every
 ## part of them moves forward in a fixed order.
 func tick(delta: float) -> void:

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/attacks/pistol_burst.gd" id="1_burst"]
+[ext_resource type="Script" path="res://scripts/attacks/bullet_group.gd" id="2_bullets"]
+[ext_resource type="AudioStream" path="res://assets/audio/pistol_shot.tres" id="3_shot"]
+[ext_resource type="AudioStream" path="res://assets/audio/reload.tres" id="4_reload"]
+[ext_resource type="AudioStream" path="res://assets/audio/bullet_wall.tres" id="5_wall"]
+
+[node name="PistolBurst" type="Node3D"]
+script = ExtResource("1_burst")
+shot_sound = ExtResource("3_shot")
+reload_sound = ExtResource("4_reload")
+
+[node name="Bullets" type="Node3D" parent="."]
+script = ExtResource("2_bullets")
+count = 5
+speed = 22.0
+max_range = 12.0
+radius = 0.13
+damage = 6.0
+wall_sound = ExtResource("5_wall")

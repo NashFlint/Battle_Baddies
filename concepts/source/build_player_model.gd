@@ -7,7 +7,6 @@ extends SceneTree
 ## Attack animations use 1.0 for the moment of the hit and 2.0 for the end of the
 ## attack. After that they return to the guard, which is reached at 3.0.
 
-const DIR := "res://assets/characters/player/"
 const HANDS_APART := 0.165
 const HAND_TILT := 0.5
 
@@ -19,6 +18,15 @@ const GUARD := {
 	baz = 0.0, bel = 37.0, roll = 0.0, gaz = 0.0, gr = 0.335, gy = 0.95, elbows = 0.0,
 	lx = 0.11, ly = 0.02, lz = -0.21, lyaw = 23.0, lpitch = 9.0, rx = -0.09, ry = 0.0, rz = 0.17, ryaw = -7.0, rpitch = 0.0,
 }
+
+## What differs between characters. Other scripts extend this one and change it.
+var dir := "res://assets/characters/player/"
+var model_name := "player"
+var scene_name := "PlayerModel"
+var scene_path := "res://scenes/player/player_model.tscn"
+var animator := "res://scenes/player/player_animator.gd"
+var guard: Dictionary = GUARD
+var actions := ["swing_1", "swing_2", "swing_3", "strike", "leap"]
 
 var sk: Skeleton3D
 
@@ -33,7 +41,7 @@ func key(time: float, ease_type: String, changes: Dictionary) -> Dictionary:
 
 func run() -> void:
 	await process_frame
-	var model: Node = load(DIR + "player.glb").instantiate()
+	var model: Node = load(dir + model_name + ".glb").instantiate()
 	root.add_child(model)
 	sk = model.find_children("*", "Skeleton3D")[0]
 	for m in sk.get_children():
@@ -42,11 +50,19 @@ func run() -> void:
 
 	var lib := AnimationLibrary.new()
 	# The pose that blending is measured from. Without it, blends can turn the long way.
-	lib.add_animation("RESET", bake(0.1, 1, false, func(_t: float) -> Dictionary: return GUARD))
+	lib.add_animation("RESET", bake(0.1, 1, false, func(_t: float) -> Dictionary: return guard))
 	lib.add_animation("idle", bake(3.0, 12, true, idle))
 	for d in [["run_forward", Vector2(0, 1)], ["run_back", Vector2(0, -1)], ["run_left", Vector2(1, 0)], ["run_right", Vector2(-1, 0)]]:
 		lib.add_animation(d[0], bake(0.46, 24, true, run_pose.bind(d[1])))
 
+	add_attacks(lib)
+	print("animations saved ", ResourceSaver.save(lib, dir + model_name + "_animations.tres"))
+	model.free()
+	build_scene()
+	quit()
+
+
+func add_attacks(lib: AnimationLibrary) -> void:
 	# Combo: right to left, left to right, then a wide lunging cut.
 	var end_1 := { baz = 122.0, bel = 8.0, roll = 95.0, tyaw = 45.0, hyaw = 18.0, gaz = 48.0, gr = 0.31, gy = 0.98, lean = 12.0 }
 	var end_2 := { baz = -122.0, bel = 8.0, roll = -95.0, tyaw = -45.0, hyaw = -14.0, gaz = -48.0, gr = 0.31, gy = 0.98, lean = 12.0 }
@@ -75,15 +91,11 @@ func run() -> void:
 		key(0.55, "io", { bel = 146.0, gr = 0.12, gy = 1.49, lean = -8.0, ly = 0.24, lz = -0.28, lpitch = 65.0, ry = 0.34, rz = 0.20, rpitch = 15.0 }),
 		key(0.80, "io", { bel = 140.0, lean = 6.0, ly = 0.10, lz = -0.22, lpitch = 30.0, ry = 0.14, rz = 0.26, rpitch = 0.0 }),
 		key(1.0, "in", { bel = -24.0, gr = 0.40, gy = 0.72, elbows = 0.0, lean = 38.0, hy = -0.24, hz = 0.0, lx = 0.14, ly = 0.05, lz = -0.24, lpitch = 32.0, rx = -0.12, ry = 0.0, rz = 0.30 }), key(2.0, "io", GUARD)]))
-	print("animations saved ", ResourceSaver.save(lib, DIR + "player_animations.tres"))
-	model.free()
-	build_scene()
-	quit()
 
 
 # ---------- poses over time ----------
 func idle(t: float) -> Dictionary:
-	var p := GUARD.duplicate()
+	var p := guard.duplicate()
 	var breath := sin(t * TAU)
 	p.gy += 0.008 * breath
 	p.hy -= 0.006 + 0.006 * sin(t * TAU - 0.8)
@@ -96,7 +108,7 @@ func idle(t: float) -> Dictionary:
 func run_pose(t: float, direction: Vector2) -> Dictionary:
 	const STRIDE := 0.62
 	const ON_GROUND := 0.38
-	var p := GUARD.duplicate()
+	var p := guard.duplicate()
 	var sideways := direction.x
 	var turn_hips := 38.0 * sideways
 	p.hyaw = turn_hips + 8.0 * sin(t * TAU) * absf(direction.y)
@@ -134,7 +146,7 @@ func run_pose(t: float, direction: Vector2) -> Dictionary:
 
 func keyed(length: float, keys: Array) -> Animation:
 	var poses := []
-	var p := GUARD.duplicate()
+	var p := guard.duplicate()
 	for k in keys:
 		p = p.merged(k.changes, true)
 		poses.append(p)
@@ -149,7 +161,7 @@ func keyed(length: float, keys: Array) -> Animation:
 			"out": q = 1.0 - (1.0 - q) * (1.0 - q)
 			"io": q = smoothstep(0.0, 1.0, q)
 		var out := {}
-		for n in GUARD:
+		for n in guard:
 			out[n] = lerpf(poses[i][n], poses[i + 1][n], q)
 		return out)
 
@@ -239,6 +251,10 @@ func solve(p: Dictionary) -> void:
 		# Toes stay flat while the ball of the foot is on the ground.
 		turn(b(n + "_ToeBase"), rot(yaw, pitch * clampf(p[side[1] + "y"] / 0.08 - 0.8, 0.0, 1.0)))
 
+	solve_arms(p, torso)
+
+
+func solve_arms(p: Dictionary, torso: Basis) -> void:
 	var az := deg_to_rad(p.baz)
 	var el := deg_to_rad(p.bel)
 	var blade := Vector3(sin(az) * cos(el), sin(el), cos(az) * cos(el))
@@ -278,16 +294,16 @@ func solve(p: Dictionary) -> void:
 # ---------- scene ----------
 func build_scene() -> void:
 	var top := Node3D.new()
-	top.name = "PlayerModel"
-	top.set_script(load("res://scenes/player/player_animator.gd"))
-	var character: Node = load(DIR + "player.glb").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+	top.name = scene_name
+	top.set_script(load(animator))
+	var character: Node = load(dir + model_name + ".glb").instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	character.name = "Character"
 	add(top, top, character)
 	var player := AnimationPlayer.new()
 	player.name = "Animations"
 	add(top, top, player)
 	player.root_node = NodePath("../Character")
-	player.add_animation_library("", load(DIR + "player_animations.tres"))
+	player.add_animation_library("", load(dir + model_name + "_animations.tres"))
 	var tree := AnimationTree.new()
 	tree.name = "AnimationTree"
 	add(top, top, tree)
@@ -295,6 +311,14 @@ func build_scene() -> void:
 	tree.anim_player = NodePath("../Animations")
 	tree.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	tree.tree_root = build_tree()
+	add_weapons(top)
+	var scene := PackedScene.new()
+	scene.pack(top)
+	print("scene saved ", ResourceSaver.save(scene, scene_path))
+	top.free()
+
+
+func add_weapons(top: Node) -> void:
 	var hand := BoneAttachment3D.new()
 	hand.name = "RightHand"
 	add(top, top, hand)
@@ -306,10 +330,6 @@ func build_scene() -> void:
 	add(top, hand, katana)
 	var held := Basis(Vector3(0, -1, 0), Vector3(0, 0, 1), Vector3(-1, 0, 0))
 	katana.transform = Transform3D(Basis(Vector3.BACK, -HAND_TILT) * held, Vector3(-0.062, -0.030, 0))
-	var scene := PackedScene.new()
-	scene.pack(top)
-	print("scene saved ", ResourceSaver.save(scene, "res://scenes/player/player_model.tscn"))
-	top.free()
 
 
 func add(top: Node, parent: Node, child: Node) -> void:
@@ -342,7 +362,6 @@ func build_tree() -> AnimationNodeBlendTree:
 	var before := "moving"
 	for part in ["lower", "upper"]:
 		var pick := AnimationNodeTransition.new()
-		var actions := ["swing_1", "swing_2", "swing_3", "strike", "leap"]
 		var top := 200.0 if part == "lower" else 900.0
 		pick.input_count = actions.size()
 		pick.xfade_time = 0.05
@@ -374,7 +393,7 @@ func build_tree() -> AnimationNodeBlendTree:
 
 func animated_bones() -> Array[String]:
 	var names: Array[String] = []
-	var animation := (load(DIR + "player_animations.tres") as AnimationLibrary).get_animation("idle")
+	var animation := (load(dir + model_name + "_animations.tres") as AnimationLibrary).get_animation("idle")
 	for i in animation.get_track_count():
 		var bone := String(animation.track_get_path(i)).get_slice(":", 1)
 		if bone not in names:

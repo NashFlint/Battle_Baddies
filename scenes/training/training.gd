@@ -4,7 +4,8 @@ extends Node3D
 
 func _enter_tree() -> void:
 	var data := CharacterData.get_all()[CharacterData.training_choice]
-	$Hud.portrait = data.icon
+	$Hud.character = data
+	$Enemy/HurtSound.sound = data.hit_sound
 	var old: Player = $Player
 	if old.scene_file_path == data.scene.resource_path:
 		return

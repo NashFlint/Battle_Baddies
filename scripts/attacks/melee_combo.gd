@@ -66,6 +66,10 @@ func refresh_display() -> void:
 		_show_start()
 
 
+func set_color(color: Color) -> void:
+	_area_display.color = color
+
+
 func request(remember_for: float = 0.0) -> void:
 	_requested_until = maxf(_requested_until, _clock + remember_for)
 
