@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://baw8jxv0axf72"
-path="res://.godot/imported/portrait_placeholder.png-3a44e670cd8f4955e7c6ab0d5eda5519.ctex"
+uid="uid://5h374b8pqnf6"
+path="res://.godot/imported/hud_icon.png-69bbbb83feeb2dd34fb86308d8036d00.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/celestial/portrait_placeholder.png"
-dest_files=["res://.godot/imported/portrait_placeholder.png-3a44e670cd8f4955e7c6ab0d5eda5519.ctex"]
+source_file="res://assets/characters/player/portraits/hud_icon.png"
+dest_files=["res://.godot/imported/hud_icon.png-69bbbb83feeb2dd34fb86308d8036d00.ctex"]
 
 [params]
 
@@ -24,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5

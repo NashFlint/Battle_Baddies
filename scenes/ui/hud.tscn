@@ -3,7 +3,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/ability_ready.tres" id="snd_ability_ready"]
 [ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ability_slot.tscn" id="2_slot"]
-[ext_resource type="Texture2D" path="res://assets/ui/celestial/portrait_placeholder.png" id="portrait_placeholder"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/portraits/hud_icon.png" id="portrait"]
 [ext_resource type="Texture2D" path="res://assets/ui/celestial/portrait_frame.png" id="portrait_frame"]
 [ext_resource type="Texture2D" path="res://assets/ui/celestial/health_empty.png" id="health_empty"]
 [ext_resource type="Texture2D" path="res://assets/ui/celestial/health_fill.png" id="health_fill"]
@@ -44,7 +44,7 @@ offset_top = 8.0
 offset_right = 102.0
 offset_bottom = 102.0
 mouse_filter = 2
-texture = ExtResource("portrait_placeholder")
+texture = ExtResource("portrait")
 expand_mode = 1
 
 [node name="Frame" type="TextureRect" parent="Layout/PlayerIcon"]

@@ -5,14 +5,11 @@ OUT = pathlib.Path(sys.argv[1]); K = 4  # pixels per HUD unit
 DEFS = '''<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeeb0"/><stop offset=".5" stop-color="#e3b355"/><stop offset="1" stop-color="#b07a35"/></linearGradient>
 <linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5478"/><stop offset="1" stop-color="#232f4d"/></linearGradient>
 <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9f7a4"/><stop offset=".5" stop-color="#84d66a"/><stop offset="1" stop-color="#4fae66"/></linearGradient>
-<radialGradient id="sky" cy=".35"><stop offset="0" stop-color="#bff0ee"/><stop offset="1" stop-color="#4c9fc0"/></radialGradient>
 <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0c1430" flood-opacity=".6"/></filter>'''
-BUST = '<path d="M-34 44C-32 22-16 16-8 14L-8 6H8L8 14C16 16 32 22 34 44Z" fill="#33466e"/><path d="M-20-14C-22-38 22-38 20-14 20 4 8 14 0 14S-20 4-20-14Z" fill="#e9f2f4"/><path d="M-23-6C-30-44 30-46 23-6 20-14 17-19 13-22 7-15-9-14-16-20-19-15-21-11-23-6Z" fill="#33466e"/>'
 C = "#fff4d6"
 gems = "".join(f'<path transform="rotate({a} 64 64)" d="M64 3l6 9-6 9-6-9z" fill="{"#6ff0e0" if a == 0 else "url(#g)"}" stroke="#8a5c24" stroke-width=".8"/>' for a in (0, 90, 180, 270))
 P = {
  "portrait_frame": (128, 128, f'<g filter="url(#sh)"><circle cx="64" cy="64" r="50" fill="none" stroke="#26345a" stroke-width="8"/><circle cx="64" cy="64" r="52" fill="none" stroke="url(#g)" stroke-width="4"/><circle cx="64" cy="64" r="46" fill="none" stroke="#fff6d8" stroke-width="1.5"/>{gems}</g>'),
- "portrait_placeholder": (94, 94, f'<clipPath id="c"><circle cx="47" cy="47" r="47"/></clipPath><g clip-path="url(#c)"><circle cx="47" cy="47" r="47" fill="url(#sky)"/><g transform="translate(47,54) scale(1.15)">{BUST}</g></g>'),
  "slot_ready": (60, 60, '<rect width="60" height="60" rx="16" fill="url(#p)"/>'),
  "slot_empty": (60, 60, '<rect width="60" height="60" rx="16" fill="#141c33"/>'),
  "slot_cooling": (60, 60, '<rect width="60" height="60" rx="16" fill="#4a6a94"/>'),
