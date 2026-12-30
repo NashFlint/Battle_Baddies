@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="2_health"]
+[ext_resource type="PackedScene" path="res://scenes/attacks/melee_combo.tscn" id="3_attack"]
 
 [sub_resource type="StandardMaterial3D" id="body_material"]
 albedo_color = Color(0.2, 0.45, 0.85, 1)
@@ -35,3 +37,9 @@ mesh = SubResource("marker_mesh")
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("body_shape")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+
+[node name="BasicAttack" parent="." instance=ExtResource("3_attack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

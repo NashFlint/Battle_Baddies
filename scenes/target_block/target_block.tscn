@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/target_block/target_block.gd" id="1_target"]
+[ext_resource type="Script" path="res://scripts/components/health.gd" id="2_health"]
+
+[sub_resource type="StandardMaterial3D" id="block_material"]
+albedo_color = Color(0.8, 0.25, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="block_mesh"]
+material = SubResource("block_material")
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxShape3D" id="block_shape"]
+size = Vector3(1, 2, 1)
+
+[node name="TargetBlock" type="StaticBody3D"]
+script = ExtResource("1_target")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("block_mesh")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("block_shape")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+
+[node name="HealthLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+billboard = 1
+no_depth_test = true
+pixel_size = 0.01
+font_size = 64
+outline_size = 16
+text = "100 / 100"

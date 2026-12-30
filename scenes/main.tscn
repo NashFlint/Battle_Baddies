@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/arena/arena.tscn" id="1_arena"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="3_camera"]
+[ext_resource type="PackedScene" path="res://scenes/target_block/target_block.tscn" id="4_target"]
 
 [node name="Main" type="Node3D"]
 
@@ -12,3 +13,6 @@
 
 [node name="CameraRig" parent="." node_paths=PackedStringArray("target") instance=ExtResource("3_camera")]
 target = NodePath("../Player")
+
+[node name="TargetBlock" parent="." instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)

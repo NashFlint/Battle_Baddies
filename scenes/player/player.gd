@@ -1,22 +1,36 @@
 class_name Player
 extends CharacterBody3D
-## Player movement and mouse aiming.
+## Player movement, mouse aiming and attack input.
 
 ## Movement speed in metres per second. Placeholder value.
 @export var move_speed: float = 6.0
+## Seconds an early attack click is remembered, so it isn't lost mid-swing.
+@export var attack_click_memory: float = 0.2
+
+@onready var _basic_attack: BasicAttack = $BasicAttack
 
 
 func _physics_process(delta: float) -> void:
 	_move(delta)
 	face_point(get_aim_point(get_viewport().get_mouse_position()))
+	_handle_attack_input()
 
 
-## Full speed or full stop, with no acceleration.
+## Clicking attacks once. Holding the button keeps attacking.
+func _handle_attack_input() -> void:
+	if Input.is_action_just_pressed("basic_attack"):
+		_basic_attack.request(attack_click_memory)
+	elif Input.is_action_pressed("basic_attack"):
+		_basic_attack.request()
+
+
+## Full speed or full stop, with no acceleration. Attacking lowers the speed.
 func _move(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var direction := _screen_to_world_direction(input)
-	velocity.x = direction.x * move_speed
-	velocity.z = direction.z * move_speed
+	var speed := move_speed * _basic_attack.get_move_multiplier()
+	velocity.x = direction.x * speed
+	velocity.z = direction.z * speed
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()
