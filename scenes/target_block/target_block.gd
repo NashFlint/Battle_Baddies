@@ -1,4 +1,4 @@
-extends StaticBody3D
+extends CharacterBody3D
 ## Temporary practice target. Shows its health and refills after reaching zero.
 
 ## Seconds at zero health before refilling.

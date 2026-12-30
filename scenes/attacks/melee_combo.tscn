@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/attacks/melee_combo.gd" id="1_combo"]
 [ext_resource type="Script" path="res://scripts/attacks/melee_swing.gd" id="2_swing"]
-[ext_resource type="Script" path="res://scripts/attacks/swing_area_display.gd" id="3_display"]
+[ext_resource type="Script" path="res://scripts/attacks/attack_area_display.gd" id="3_display"]
 
 [sub_resource type="Resource" id="swing_1"]
 script = ExtResource("2_swing")
@@ -35,6 +35,6 @@ end_delay = 0.6
 combo_window = 0.6
 move_multiplier = 0.5
 
-[node name="SwingAreaDisplay" type="MeshInstance3D" parent="."]
+[node name="AreaDisplay" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0)
 script = ExtResource("3_display")

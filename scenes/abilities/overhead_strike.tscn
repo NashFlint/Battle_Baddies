@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/abilities/overhead_strike.gd" id="1_strike"]
+[ext_resource type="Script" path="res://scripts/attacks/attack_area_display.gd" id="2_display"]
+
+[node name="OverheadStrike" type="Node3D"]
+script = ExtResource("1_strike")
+damage = 40.0
+charge_time = 1.0
+strike_time = 0.4
+length = 6.0
+width = 1.5
+cooldown = 3.0
+
+[node name="AreaDisplay" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0)
+script = ExtResource("2_display")

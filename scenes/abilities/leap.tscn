@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/abilities/leap.gd" id="1_leap"]
+[ext_resource type="Script" path="res://scripts/attacks/attack_area_display.gd" id="2_display"]
+
+[node name="Leap" type="Node3D"]
+script = ExtResource("1_leap")
+damage = 25.0
+max_range = 8.0
+radius = 2.5
+air_time = 0.6
+jump_height = 3.0
+cooldown = 5.0
+
+[node name="AreaDisplay" type="MeshInstance3D" parent="."]
+top_level = true
+script = ExtResource("2_display")

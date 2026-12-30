@@ -13,7 +13,9 @@ size = Vector3(1, 2, 1)
 [sub_resource type="BoxShape3D" id="block_shape"]
 size = Vector3(1, 2, 1)
 
-[node name="TargetBlock" type="StaticBody3D"]
+[node name="TargetBlock" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
 script = ExtResource("1_target")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
