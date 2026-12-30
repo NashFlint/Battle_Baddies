@@ -1,23 +1,300 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/characters/player/player.glb" id="1_vyyk8"]
-[ext_resource type="AnimationLibrary" path="res://assets/characters/player/player_animations.tres" id="2_cuhgi"]
-[ext_resource type="PackedScene" path="res://assets/weapons/katana/katana.glb" id="3_e734v"]
+[ext_resource type="Script" path="res://scenes/player/player_animator.gd" id="1_cuhgi"]
+[ext_resource type="PackedScene" path="res://assets/characters/player/player.glb" id="2_e734v"]
+[ext_resource type="AnimationLibrary" path="res://assets/characters/player/player_animations.tres" id="3_h5gvi"]
+[ext_resource type="PackedScene" path="res://assets/weapons/katana/katana.glb" id="4_rfycw"]
 
-[node name="PlayerModel" type="Node3D" unique_id=835174511]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mj8wc"]
+animation = &"idle"
 
-[node name="Character" parent="." unique_id=1774303223 instance=ExtResource("1_vyyk8")]
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_lwyi2"]
+xfade_time = 0.05
+input_0/name = "swing_1"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = false
+input_1/name = "swing_2"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = false
+input_2/name = "swing_3"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = false
+input_3/name = "strike"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = false
+input_4/name = "leap"
+input_4/auto_advance = false
+input_4/break_loop_at_end = false
+input_4/reset = false
 
-[node name="Animations" type="AnimationPlayer" parent="." unique_id=1744911977]
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_4lhdc"]
+filter_enabled = true
+filters = ["Skeleton3D:J_Bip_C_Hips", "Skeleton3D:J_Bip_L_Foot", "Skeleton3D:J_Bip_L_LowerLeg", "Skeleton3D:J_Bip_L_ToeBase", "Skeleton3D:J_Bip_L_UpperLeg", "Skeleton3D:J_Bip_R_Foot", "Skeleton3D:J_Bip_R_LowerLeg", "Skeleton3D:J_Bip_R_ToeBase", "Skeleton3D:J_Bip_R_UpperLeg"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1uftg"]
+animation = &"leap"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_tiweb"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_g6bvx"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_psntq"]
+animation = &"strike"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_6l5l2"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_qnrl6"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ynfjr"]
+animation = &"swing_1"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_781a3"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_mftr4"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gnbca"]
+animation = &"swing_2"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_c8n1s"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_snibn"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0bsgo"]
+animation = &"swing_3"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_aexjt"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_5i2if"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_vlubo"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_iw5cw"]
+animation = &"run_forward"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e26wm"]
+animation = &"run_back"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ncfbf"]
+animation = &"run_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0xb1s"]
+animation = &"run_right"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_y55ya"]
+sync_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_iw5cw")
+blend_point_0/pos = Vector2(0, 1)
+blend_point_0/name = &"run_forward"
+blend_point_1/node = SubResource("AnimationNodeAnimation_e26wm")
+blend_point_1/pos = Vector2(0, -1)
+blend_point_1/name = &"run_back"
+blend_point_2/node = SubResource("AnimationNodeAnimation_ncfbf")
+blend_point_2/pos = Vector2(-1, 0)
+blend_point_2/name = &"run_left"
+blend_point_3/node = SubResource("AnimationNodeAnimation_0xb1s")
+blend_point_3/pos = Vector2(1, 0)
+blend_point_3/name = &"run_right"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_xnndt"]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_sirby"]
+xfade_time = 0.05
+input_0/name = "swing_1"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = false
+input_1/name = "swing_2"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = false
+input_2/name = "swing_3"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = false
+input_3/name = "strike"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = false
+input_4/name = "leap"
+input_4/auto_advance = false
+input_4/break_loop_at_end = false
+input_4/reset = false
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_mg8i7"]
+filter_enabled = true
+filters = ["Skeleton3D:J_Bip_C_Chest", "Skeleton3D:J_Bip_C_Head", "Skeleton3D:J_Bip_C_Neck", "Skeleton3D:J_Bip_C_Spine", "Skeleton3D:J_Bip_C_UpperChest", "Skeleton3D:J_Bip_L_Hand", "Skeleton3D:J_Bip_L_Index1", "Skeleton3D:J_Bip_L_Index2", "Skeleton3D:J_Bip_L_Index3", "Skeleton3D:J_Bip_L_Little1", "Skeleton3D:J_Bip_L_Little2", "Skeleton3D:J_Bip_L_Little3", "Skeleton3D:J_Bip_L_LowerArm", "Skeleton3D:J_Bip_L_Middle1", "Skeleton3D:J_Bip_L_Middle2", "Skeleton3D:J_Bip_L_Middle3", "Skeleton3D:J_Bip_L_Ring1", "Skeleton3D:J_Bip_L_Ring2", "Skeleton3D:J_Bip_L_Ring3", "Skeleton3D:J_Bip_L_Shoulder", "Skeleton3D:J_Bip_L_Thumb1", "Skeleton3D:J_Bip_L_Thumb2", "Skeleton3D:J_Bip_L_Thumb3", "Skeleton3D:J_Bip_L_UpperArm", "Skeleton3D:J_Bip_R_Hand", "Skeleton3D:J_Bip_R_Index1", "Skeleton3D:J_Bip_R_Index2", "Skeleton3D:J_Bip_R_Index3", "Skeleton3D:J_Bip_R_Little1", "Skeleton3D:J_Bip_R_Little2", "Skeleton3D:J_Bip_R_Little3", "Skeleton3D:J_Bip_R_LowerArm", "Skeleton3D:J_Bip_R_Middle1", "Skeleton3D:J_Bip_R_Middle2", "Skeleton3D:J_Bip_R_Middle3", "Skeleton3D:J_Bip_R_Ring1", "Skeleton3D:J_Bip_R_Ring2", "Skeleton3D:J_Bip_R_Ring3", "Skeleton3D:J_Bip_R_Shoulder", "Skeleton3D:J_Bip_R_Thumb1", "Skeleton3D:J_Bip_R_Thumb2", "Skeleton3D:J_Bip_R_Thumb3", "Skeleton3D:J_Bip_R_UpperArm"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0f3gu"]
+animation = &"leap"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_pn8dv"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_x3piq"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mj6p4"]
+animation = &"strike"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5dcga"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_syjun"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ue6dc"]
+animation = &"swing_1"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_4j046"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_acw2t"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_85jho"]
+animation = &"swing_2"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_kqxs6"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_i2875"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cc5o0"]
+animation = &"swing_3"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_u2noc"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_km05r"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_dngy3"]
+nodes/idle/node = SubResource("AnimationNodeAnimation_mj8wc")
+nodes/idle/position = Vector2(-600, -200)
+nodes/run_direction/node = SubResource("AnimationNodeBlendSpace2D_y55ya")
+nodes/run_direction/position = Vector2(-800, 0)
+nodes/run_speed/node = SubResource("AnimationNodeTimeScale_xnndt")
+nodes/run_speed/position = Vector2(-600, 0)
+nodes/moving/node = SubResource("AnimationNodeBlend2_vlubo")
+nodes/moving/position = Vector2(-350, -100)
+nodes/lower_action/node = SubResource("AnimationNodeTransition_lwyi2")
+nodes/lower_action/position = Vector2(-350, 200)
+nodes/lower_swing_1/node = SubResource("AnimationNodeAnimation_ynfjr")
+nodes/lower_swing_1/position = Vector2(-1000, 200)
+nodes/lower_swing_1_hold/node = SubResource("AnimationNodeTimeScale_781a3")
+nodes/lower_swing_1_hold/position = Vector2(-800, 200)
+nodes/lower_swing_1_seek/node = SubResource("AnimationNodeTimeSeek_mftr4")
+nodes/lower_swing_1_seek/position = Vector2(-600, 200)
+nodes/lower_swing_2/node = SubResource("AnimationNodeAnimation_gnbca")
+nodes/lower_swing_2/position = Vector2(-1000, 320)
+nodes/lower_swing_2_hold/node = SubResource("AnimationNodeTimeScale_c8n1s")
+nodes/lower_swing_2_hold/position = Vector2(-800, 320)
+nodes/lower_swing_2_seek/node = SubResource("AnimationNodeTimeSeek_snibn")
+nodes/lower_swing_2_seek/position = Vector2(-600, 320)
+nodes/lower_swing_3/node = SubResource("AnimationNodeAnimation_0bsgo")
+nodes/lower_swing_3/position = Vector2(-1000, 440)
+nodes/lower_swing_3_hold/node = SubResource("AnimationNodeTimeScale_aexjt")
+nodes/lower_swing_3_hold/position = Vector2(-800, 440)
+nodes/lower_swing_3_seek/node = SubResource("AnimationNodeTimeSeek_5i2if")
+nodes/lower_swing_3_seek/position = Vector2(-600, 440)
+nodes/lower_strike/node = SubResource("AnimationNodeAnimation_psntq")
+nodes/lower_strike/position = Vector2(-1000, 560)
+nodes/lower_strike_hold/node = SubResource("AnimationNodeTimeScale_6l5l2")
+nodes/lower_strike_hold/position = Vector2(-800, 560)
+nodes/lower_strike_seek/node = SubResource("AnimationNodeTimeSeek_qnrl6")
+nodes/lower_strike_seek/position = Vector2(-600, 560)
+nodes/lower_leap/node = SubResource("AnimationNodeAnimation_1uftg")
+nodes/lower_leap/position = Vector2(-1000, 680)
+nodes/lower_leap_hold/node = SubResource("AnimationNodeTimeScale_tiweb")
+nodes/lower_leap_hold/position = Vector2(-800, 680)
+nodes/lower_leap_seek/node = SubResource("AnimationNodeTimeSeek_g6bvx")
+nodes/lower_leap_seek/position = Vector2(-600, 680)
+nodes/lower_body/node = SubResource("AnimationNodeBlend2_4lhdc")
+nodes/lower_body/position = Vector2(-100, 0)
+nodes/upper_action/node = SubResource("AnimationNodeTransition_sirby")
+nodes/upper_action/position = Vector2(-350, 900)
+nodes/upper_swing_1/node = SubResource("AnimationNodeAnimation_ue6dc")
+nodes/upper_swing_1/position = Vector2(-1000, 900)
+nodes/upper_swing_1_hold/node = SubResource("AnimationNodeTimeScale_4j046")
+nodes/upper_swing_1_hold/position = Vector2(-800, 900)
+nodes/upper_swing_1_seek/node = SubResource("AnimationNodeTimeSeek_acw2t")
+nodes/upper_swing_1_seek/position = Vector2(-600, 900)
+nodes/upper_swing_2/node = SubResource("AnimationNodeAnimation_85jho")
+nodes/upper_swing_2/position = Vector2(-1000, 1020)
+nodes/upper_swing_2_hold/node = SubResource("AnimationNodeTimeScale_kqxs6")
+nodes/upper_swing_2_hold/position = Vector2(-800, 1020)
+nodes/upper_swing_2_seek/node = SubResource("AnimationNodeTimeSeek_i2875")
+nodes/upper_swing_2_seek/position = Vector2(-600, 1020)
+nodes/upper_swing_3/node = SubResource("AnimationNodeAnimation_cc5o0")
+nodes/upper_swing_3/position = Vector2(-1000, 1140)
+nodes/upper_swing_3_hold/node = SubResource("AnimationNodeTimeScale_u2noc")
+nodes/upper_swing_3_hold/position = Vector2(-800, 1140)
+nodes/upper_swing_3_seek/node = SubResource("AnimationNodeTimeSeek_km05r")
+nodes/upper_swing_3_seek/position = Vector2(-600, 1140)
+nodes/upper_strike/node = SubResource("AnimationNodeAnimation_mj6p4")
+nodes/upper_strike/position = Vector2(-1000, 1260)
+nodes/upper_strike_hold/node = SubResource("AnimationNodeTimeScale_5dcga")
+nodes/upper_strike_hold/position = Vector2(-800, 1260)
+nodes/upper_strike_seek/node = SubResource("AnimationNodeTimeSeek_syjun")
+nodes/upper_strike_seek/position = Vector2(-600, 1260)
+nodes/upper_leap/node = SubResource("AnimationNodeAnimation_0f3gu")
+nodes/upper_leap/position = Vector2(-1000, 1380)
+nodes/upper_leap_hold/node = SubResource("AnimationNodeTimeScale_pn8dv")
+nodes/upper_leap_hold/position = Vector2(-800, 1380)
+nodes/upper_leap_seek/node = SubResource("AnimationNodeTimeSeek_x3piq")
+nodes/upper_leap_seek/position = Vector2(-600, 1380)
+nodes/upper_body/node = SubResource("AnimationNodeBlend2_mg8i7")
+nodes/upper_body/position = Vector2(150, 0)
+node_connections = [&"output", 0, &"upper_body", &"run_speed", 0, &"run_direction", &"moving", 0, &"idle", &"moving", 1, &"run_speed", &"lower_action", 0, &"lower_swing_1_seek", &"lower_action", 1, &"lower_swing_2_seek", &"lower_action", 2, &"lower_swing_3_seek", &"lower_action", 3, &"lower_strike_seek", &"lower_action", 4, &"lower_leap_seek", &"lower_swing_1_hold", 0, &"lower_swing_1", &"lower_swing_1_seek", 0, &"lower_swing_1_hold", &"lower_swing_2_hold", 0, &"lower_swing_2", &"lower_swing_2_seek", 0, &"lower_swing_2_hold", &"lower_swing_3_hold", 0, &"lower_swing_3", &"lower_swing_3_seek", 0, &"lower_swing_3_hold", &"lower_strike_hold", 0, &"lower_strike", &"lower_strike_seek", 0, &"lower_strike_hold", &"lower_leap_hold", 0, &"lower_leap", &"lower_leap_seek", 0, &"lower_leap_hold", &"lower_body", 0, &"moving", &"lower_body", 1, &"lower_action", &"upper_action", 0, &"upper_swing_1_seek", &"upper_action", 1, &"upper_swing_2_seek", &"upper_action", 2, &"upper_swing_3_seek", &"upper_action", 3, &"upper_strike_seek", &"upper_action", 4, &"upper_leap_seek", &"upper_swing_1_hold", 0, &"upper_swing_1", &"upper_swing_1_seek", 0, &"upper_swing_1_hold", &"upper_swing_2_hold", 0, &"upper_swing_2", &"upper_swing_2_seek", 0, &"upper_swing_2_hold", &"upper_swing_3_hold", 0, &"upper_swing_3", &"upper_swing_3_seek", 0, &"upper_swing_3_hold", &"upper_strike_hold", 0, &"upper_strike", &"upper_strike_seek", 0, &"upper_strike_hold", &"upper_leap_hold", 0, &"upper_leap", &"upper_leap_seek", 0, &"upper_leap_hold", &"upper_body", 0, &"lower_body", &"upper_body", 1, &"upper_action"]
+
+[node name="PlayerModel" type="Node3D" unique_id=2033369220]
+script = ExtResource("1_cuhgi")
+
+[node name="Character" parent="." unique_id=1791235833 instance=ExtResource("2_e734v")]
+
+[node name="Animations" type="AnimationPlayer" parent="." unique_id=1908968783]
 root_node = NodePath("../Character")
-callback_mode_process = 0
-libraries/ = ExtResource("2_cuhgi")
-autoplay = &"guard"
+libraries/ = ExtResource("3_h5gvi")
 
-[node name="RightHand" type="BoneAttachment3D" parent="." unique_id=968618768]
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1105293341]
+root_node = NodePath("../Character")
+callback_mode_process = 2
+tree_root = SubResource("AnimationNodeBlendTree_dngy3")
+anim_player = NodePath("../Animations")
+parameters/run_direction/blend_position = Vector2(0, 0)
+parameters/run_direction/observer = null
+parameters/run_speed/scale = 1.0
+parameters/moving/blend_amount = 0.0
+parameters/lower_action/current_state = ""
+parameters/lower_action/transition_request = ""
+parameters/lower_action/current_index = -1
+parameters/lower_action/observer = null
+parameters/lower_swing_1_hold/scale = 1.0
+parameters/lower_swing_1_seek/seek_request = -1.0
+parameters/lower_swing_2_hold/scale = 1.0
+parameters/lower_swing_2_seek/seek_request = -1.0
+parameters/lower_swing_3_hold/scale = 1.0
+parameters/lower_swing_3_seek/seek_request = -1.0
+parameters/lower_strike_hold/scale = 1.0
+parameters/lower_strike_seek/seek_request = -1.0
+parameters/lower_leap_hold/scale = 1.0
+parameters/lower_leap_seek/seek_request = -1.0
+parameters/lower_body/blend_amount = 0.0
+parameters/upper_action/current_state = ""
+parameters/upper_action/transition_request = ""
+parameters/upper_action/current_index = -1
+parameters/upper_action/observer = null
+parameters/upper_swing_1_hold/scale = 1.0
+parameters/upper_swing_1_seek/seek_request = -1.0
+parameters/upper_swing_2_hold/scale = 1.0
+parameters/upper_swing_2_seek/seek_request = -1.0
+parameters/upper_swing_3_hold/scale = 1.0
+parameters/upper_swing_3_seek/seek_request = -1.0
+parameters/upper_strike_hold/scale = 1.0
+parameters/upper_strike_seek/seek_request = -1.0
+parameters/upper_leap_hold/scale = 1.0
+parameters/upper_leap_seek/seek_request = -1.0
+parameters/upper_body/blend_amount = 0.0
+
+[node name="RightHand" type="BoneAttachment3D" parent="." unique_id=434213960]
 bone_name = "J_Bip_R_Hand"
 use_external_skeleton = true
 external_skeleton = NodePath("../Character/Skeleton3D")
 
-[node name="Katana" parent="RightHand" unique_id=475803050 instance=ExtResource("3_e734v")]
-transform = Transform3D(0, 0, -1, -1, 0, 0, 0, 1, 0, -0.062, -0.03, 0)
+[node name="Katana" parent="RightHand" unique_id=475803050 instance=ExtResource("4_rfycw")]
+transform = Transform3D(-0.47942555, 0, -0.87758255, -0.87758255, 0, 0.47942555, 0, 1, 0, -0.062, -0.03, 0)

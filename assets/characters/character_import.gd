@@ -2,6 +2,9 @@
 extends "res://assets/model_import.gd"
 ## Also sets up swinging hair, using the settings VRoid stored for the character.
 
+## VRoid gave the hair no weight, which left it floating after quick moves.
+const HAIR_WEIGHT := 0.6
+
 
 func _post_import(scene: Node) -> Object:
 	super(scene)
@@ -25,6 +28,7 @@ func _post_import(scene: Node) -> Object:
 		hair.set_end_bone_length(i, 0.05)
 		hair.set_stiffness(i, strand.stiffness)
 		hair.set_drag(i, strand.drag)
+		hair.set_gravity(i, HAIR_WEIGHT)
 		hair.set_radius(i, strand.radius)
 		hair.set_enable_all_child_collisions(i, true)
 	for i in spec.colliders.size():

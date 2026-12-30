@@ -54,6 +54,17 @@ func is_active() -> bool:
 	return state == State.WINDUP or state == State.RECOVERY
 
 
+## How far along it is, for animations: 0 is the start of the swing, 1 is
+## the hit and 2 is the end.
+func get_progress() -> float:
+	match state:
+		State.WINDUP:
+			return clampf(1.0 - _timer / swings[step].windup, 0.0, 1.0)
+		State.RECOVERY:
+			return clampf(2.0 - _timer / swings[step].recovery, 1.0, 2.0)
+	return 0.0
+
+
 func get_cooldown_left() -> float:
 	return maxf(_timer, 0.0) if state == State.END_DELAY else 0.0
 

@@ -19,8 +19,12 @@ script = ExtResource("1_player")
 
 [node name="Visual" type="Node3D" parent="."]
 
-[node name="PlayerModel" parent="Visual" instance=ExtResource("model")]
+[node name="PlayerModel" parent="Visual" node_paths=PackedStringArray("user", "combo", "strike", "leap") instance=ExtResource("model")]
 transform = Transform3D(-1.6875, 0, 0, 0, 1.6875, 0, 0, 0, -1.6875, 0, 0, 0)
+user = NodePath("../..")
+combo = NodePath("../../BasicAttack")
+strike = NodePath("../../StrongAttack")
+leap = NodePath("../../MovementAbility")
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

@@ -58,6 +58,17 @@ func get_move_multiplier() -> float:
 	return 1.0 if move_while_charging else 0.0
 
 
+## How far along it is, for animations: 0 is the start of the charge, 1 is
+## the hit and 2 is the end.
+func get_progress() -> float:
+	match state:
+		State.CHARGING:
+			return clampf(_charge / charge_time, 0.0, 1.0)
+		State.STRIKING:
+			return clampf(2.0 - _strike_left / strike_time, 1.0, 2.0)
+	return 0.0
+
+
 func locks_facing() -> bool:
 	return state == State.STRIKING or (state == State.CHARGING and not turn_while_charging)
 

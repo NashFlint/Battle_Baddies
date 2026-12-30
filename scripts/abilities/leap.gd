@@ -71,6 +71,11 @@ func is_active() -> bool:
 	return state != State.IDLE
 
 
+## How far along it is, for animations: 0 is take-off and 1 is landing.
+func get_progress() -> float:
+	return clampf(_elapsed / air_time, 0.0, 1.0) if state == State.AIRBORNE else 0.0
+
+
 func locks_facing() -> bool:
 	return state == State.AIRBORNE
 
