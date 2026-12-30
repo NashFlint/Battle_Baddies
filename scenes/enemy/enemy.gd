@@ -27,6 +27,7 @@ var _pause_left := 0.0
 var _roam_direction := Vector3.ZERO
 var _roam_time_left := 0.0
 
+@onready var _status: StatusEffects = $StatusEffects
 @onready var _heavy_attack: Ability = $HeavyAttack
 @onready var _charge: LineCharge = $Charge
 @onready var _projectile: Ability = $Projectile
@@ -37,6 +38,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_status.tick(delta)
+	if _status.blocks_movement():
+		_charge.interrupt_movement()
 	if _active_ability and not _active_ability.is_active():
 		_active_ability = null
 		_pause_left = attack_pause
@@ -79,14 +83,21 @@ func _choose_attack() -> Ability:
 		others.append(_charge)
 	others.append(_projectile)
 	others.erase(favored)
-	others = others.filter(func(ability: Ability) -> bool: return ability.is_off_cooldown())
+	others = others.filter(_can_use)
 
-	if favored.is_off_cooldown() and (others.is_empty() or randf() < favored_chance):
+	if _can_use(favored) and (others.is_empty() or randf() < favored_chance):
 		return favored
 	return others.pick_random() if not others.is_empty() else null
 
 
+func _can_use(ability: Ability) -> bool:
+	return ability.is_off_cooldown() and not (ability.needs_movement() and _status.blocks_movement())
+
+
 func _move(delta: float) -> void:
+	if _status.is_pulled():
+		_status.move_user(delta)
+		return
 	var direction := Vector3.ZERO
 	if _active_ability == null and _pause_left > 0.0:
 		direction = _get_roam_direction(delta)
@@ -96,6 +107,8 @@ func _move(delta: float) -> void:
 	var speed := move_speed
 	if _active_ability:
 		speed *= _active_ability.get_move_multiplier()
+	if _status.is_stuck():
+		speed = 0.0
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 	if not is_on_floor():

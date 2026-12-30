@@ -124,6 +124,17 @@ func get_progress() -> float:
 	return clampf(_elapsed / dash_time, 0.0, 1.0)
 
 
+func needs_movement() -> bool:
+	return true
+
+
+## Stops right here. Aiming ends without using up the cooldown.
+func interrupt_movement() -> void:
+	if state != State.IDLE:
+		state = State.IDLE
+		refresh_display()
+
+
 func locks_facing() -> bool:
 	return state == State.DASHING
 

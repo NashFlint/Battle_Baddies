@@ -66,6 +66,21 @@ func get_move_multiplier() -> float:
 	return 0.0
 
 
+func needs_movement() -> bool:
+	return true
+
+
+func interrupt_movement() -> void:
+	if state == State.WARNING:
+		state = State.IDLE
+		cooldown_left = cooldown
+		_area_display.hide()
+	elif state == State.RUSHING:
+		_stop()
+		_trail.stop()
+		_area_display.hide()
+
+
 func locks_facing() -> bool:
 	return is_active()
 

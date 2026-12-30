@@ -13,6 +13,8 @@ enum Phase { WAITING, COUNTDOWN, FIGHT, ROUND_END, MATCH_END }
 @export var round_end_time: float = 2.5
 ## Color of the opponent's attack areas and effects.
 @export var opponent_color: Color = Color(0.94, 0.38, 0.33)
+## Color of what this player's attacks do to the opponent.
+@export var own_color: Color = Color(0.435, 0.941, 0.878)
 @export var opponent_health_bar: PackedScene
 @export var hud_scene: PackedScene
 @export var victory_music: AudioStream
@@ -138,7 +140,7 @@ func _add_character(choice: int, is_host_character: bool) -> Player:
 
 ## Gives the opponent red attacks and a health bar above the head.
 func _mark_as_opponent(player: Player) -> void:
-	player.set_as_opponent(opponent_color)
+	player.set_as_opponent(opponent_color, own_color)
 	player.get_node("HurtSound").sound = _get_own_data().hit_sound
 	player.add_child(opponent_health_bar.instantiate())
 

@@ -17,6 +17,9 @@ const MAX_PUSH := 4.0
 @export var max_range: float = 8.0
 ## Radius of the landing damage, in metres.
 @export var radius: float = 2.5
+## How fast characters that are hit get pulled to the user, in metres per second.
+## Placeholder value.
+@export var pull_speed: float = 12.0
 ## Seconds spent in the air.
 @export var air_time: float = 0.6
 ## Height at the top of the jump, in metres.
@@ -135,6 +138,17 @@ func get_progress() -> float:
 	return clampf(_elapsed / air_time, 0.0, 1.0) if state == State.AIRBORNE else 0.0
 
 
+func needs_movement() -> bool:
+	return true
+
+
+## Aiming ends without using up the cooldown. A leap in the air still lands.
+func interrupt_movement() -> void:
+	if state == State.AIMING:
+		state = State.IDLE
+		refresh_display()
+
+
 func locks_facing() -> bool:
 	return state == State.AIRBORNE
 
@@ -159,6 +173,9 @@ func _land() -> void:
 	_show_landing()
 	for target in AttackQuery.find_in_circle(user, _landing, radius):
 		AttackQuery.damage(target, damage)
+		var status := StatusEffects.of(target)
+		if status:
+			status.apply_pull(_landing, pull_speed)
 
 	if push_mode == Push.NOW:
 		_push_characters_aside()

@@ -17,9 +17,10 @@ cooldown = 4.0
 script = ExtResource("2_bullets")
 speed = 32.0
 max_range = 22.0
-radius = 0.4
+radius = 0.5
 damage = 30.0
-tail_length = 3.5
+stuck_time = 1.0
+tail_length = 4.375
 spark_count = 26
 wall_sound = ExtResource("6_wall")
 

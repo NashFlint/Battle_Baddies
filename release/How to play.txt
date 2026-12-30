@@ -1,0 +1,22 @@
+BATTLE BADDIES
+
+Run "Battle Baddies.exe". Nothing needs to be installed.
+If Windows shows "Windows protected your PC", choose More info, then Run anyway.
+
+JOINING A DUEL
+Choose PVP Duel, enter the host's public IP address and press Join.
+
+HOSTING A DUEL
+Forward UDP port 7777 in the router to the local address shown on the Host screen.
+Allow the game in Windows Firewall if it asks. Then choose PVP Duel and Host.
+
+Both players need the same version of the game.
+
+CONTROLS
+W A S D        Move
+Mouse          Aim
+Left button    Basic attack
+Right button   Strong attack
+Space          Hold to aim a jump or dash, let go to use it
+R              Rematch or restart after the end
+Esc            Back to the main menu

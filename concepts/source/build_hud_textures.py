@@ -24,6 +24,9 @@ P = {
  "icon_pistols": (60, 60, f'<g fill="{C}"><path d="M8 12h33l3 3v6H25l-2 4h-4l-4 13H6l4-15c-3-2-3-7-2-11z"/><path d="M20 30h31l3 3v6H36l-2 4h-4l-3 10h-9l3-12c-3-2-2-7-1-11z" opacity=".75"/></g>'),
  "icon_heavy_shot": (60, 60, f'<path d="M30 20h12c7 0 12 5 13 10-1 5-6 10-13 10H30z" fill="{C}"/><path d="M26 20v20" stroke="{C}" stroke-width="4"/><g stroke="{C}" stroke-width="3.5" stroke-linecap="round" opacity=".75"><path d="M20 22H8M20 30H4M20 38H8"/></g>'),
  "icon_dash": (60, 60, f'<g fill="none" stroke="{C}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M27 15l15 15-15 15"/><path d="M40 15l14 15-14 15" opacity=".7"/></g><g stroke="{C}" stroke-width="3.5" stroke-linecap="round" opacity=".7"><path d="M8 21h13M5 30h21M8 39h13"/></g>'),
+ "reticle": (64, 64, '<g fill="none"><circle cx="32" cy="32" r="18" stroke="#1a2442" stroke-width="7.5"/><circle cx="32" cy="32" r="18" stroke="url(#g)" stroke-width="3.6"/><circle cx="32" cy="32" r="15.6" stroke="#fff6d8" stroke-width="1"/></g>'
+  + "".join(f'<path transform="rotate({a} 32 32)" d="M32 3l5.5 11-5.5 11-5.5-11z" fill="#6ff0e0" stroke="#1a2442" stroke-width="2"/>' for a in (0, 90, 180, 270))
+  + '<path d="M32 27.5l4.5 4.5-4.5 4.5-4.5-4.5z" fill="#6ff0e0" stroke="#1a2442" stroke-width="2"/>'),
 }
 for name, (w, h, body) in P.items():
     (OUT / f"ui_{name}.html").write_text(f'<!doctype html><style>*{{margin:0}}body{{background:transparent;overflow:hidden}}svg{{display:block}}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w*K}" height="{h*K}"><defs>{DEFS}</defs>{body}</svg>', encoding="utf-8")

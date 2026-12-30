@@ -20,6 +20,8 @@ const CATCH_UP_TIME := 0.15
 @export var max_range: float = 12.0
 @export var radius: float = 0.15
 @export var damage: float = 5.0
+## Seconds that a character it hits is stuck. 0 for not at all.
+@export var stuck_time: float = 0.0
 @export var color: Color = Color(0.435, 0.941, 0.878)
 ## Length of the glowing tail, in metres.
 @export var tail_length: float = 1.2
@@ -102,6 +104,9 @@ func tick(delta: float) -> void:
 		if target:
 			_values[at + 3] = -before - 1.0
 			AttackQuery.damage(target, damage)
+			var status := StatusEffects.of(target)
+			if status:
+				status.apply_stuck(stuck_time)
 		elif after >= _values[at + 4]:
 			_values[at + 3] = -after - 1.0
 		else:

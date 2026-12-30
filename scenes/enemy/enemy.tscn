@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/status_effects/status_effects.tscn" id="status"]
 [ext_resource type="Script" path="res://scripts/components/hurt_sound.gd" id="hurt_sound"]
 [ext_resource type="AudioStream" path="res://assets/audio/blade_hit.tres" id="snd_blade_hit"]
 [ext_resource type="AudioStream" path="res://assets/audio/enemy_strike_charge.tres" id="snd_enemy_strike_charge"]
@@ -53,6 +54,9 @@ shape = SubResource("body_shape")
 [node name="Health" type="Node" parent="."]
 script = ExtResource("2_health")
 max_health = 400.0
+
+[node name="StatusEffects" parent="." instance=ExtResource("status")]
+color = Color(0.435, 0.941, 0.878, 1)
 
 [node name="DamageFlash" type="Node" parent="." node_paths=PackedStringArray("visual")]
 script = ExtResource("flash")

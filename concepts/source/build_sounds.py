@@ -118,3 +118,7 @@ for i, (thud, body) in enumerate([("hit_01", "wood_hit_01"), ("hit_04", "hit_08"
     save("bullet_hit_%d" % i, mix([("brk:" + thud, 1, {"pitch": 1.25}), ("brk:" + body, 0.5, {"pitch": 1.1})], 0.3), -15)
 for i, (rock, ring) in enumerate([("rock_hit_01", "metal_hit_02"), ("rock_falling_02", "metal_hit_04")], 1):
     save("bullet_wall_%d" % i, mix([("brk:" + rock, 1, {"pitch": 1.3}), ("brk:" + ring, 0.25, {"pitch": 1.5})], 0.3), -20)
+
+# Status effects.
+save("stuck", mix([("ken:metalLatch", 1, {"pitch": 0.6}), ("brk:rock_hit_01", 0.6, {"pitch": 0.9})], 0.5), -16)
+save("pull", mix([("swish:9", 1, {"pitch": 0.5}), ("ken:cloth2", 0.4, {"pitch": 0.8})], 0.45), -17)

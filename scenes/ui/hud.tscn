@@ -12,9 +12,34 @@
 [ext_resource type="Texture2D" path="res://assets/ui/celestial/icon_strong.png" id="icon_strong"]
 [ext_resource type="Texture2D" path="res://assets/ui/celestial/icon_movement.png" id="icon_movement"]
 [ext_resource type="Font" path="res://assets/ui/celestial/font.tres" id="font"]
+[ext_resource type="Texture2D" path="res://assets/ui/celestial/hud_stone.png" id="stone"]
+[ext_resource type="Script" path="res://scenes/ui/reticle.gd" id="reticle_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/celestial/reticle.png" id="reticle"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
+
+[node name="Reticle" type="Node" parent="."]
+script = ExtResource("reticle_script")
+texture = ExtResource("reticle")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -218.0
+offset_top = -110.0
+offset_right = 222.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 0
+self_modulate = Color(0.5, 0.5, 0.58, 1)
+texture_filter = 4
+mouse_filter = 2
+texture = ExtResource("stone")
+expand_mode = 1
 
 [node name="Layout" type="HBoxContainer" parent="."]
 anchors_preset = 7
@@ -22,37 +47,37 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -267.0
-offset_top = -130.0
-offset_right = 267.0
-offset_bottom = -20.0
+offset_left = -200.25
+offset_top = -92.5
+offset_right = 200.25
+offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
 texture_filter = 4
 mouse_filter = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 18
 
 [node name="PlayerIcon" type="Control" parent="Layout"]
-custom_minimum_size = Vector2(110, 110)
+custom_minimum_size = Vector2(82.5, 82.5)
 layout_mode = 2
 mouse_filter = 2
 
 [node name="Portrait" type="TextureRect" parent="Layout/PlayerIcon"]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 102.0
-offset_bottom = 102.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 76.5
+offset_bottom = 76.5
 mouse_filter = 2
 texture = ExtResource("portrait")
 expand_mode = 1
 
 [node name="Frame" type="TextureRect" parent="Layout/PlayerIcon"]
 layout_mode = 0
-offset_left = -9.0
-offset_top = -9.0
-offset_right = 119.0
-offset_bottom = 119.0
+offset_left = -6.75
+offset_top = -6.75
+offset_right = 89.25
+offset_bottom = 89.25
 mouse_filter = 2
 texture = ExtResource("portrait_frame")
 expand_mode = 1
@@ -60,12 +85,12 @@ expand_mode = 1
 [node name="Right" type="VBoxContainer" parent="Layout"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 10
 
 [node name="Slots" type="HBoxContainer" parent="Layout/Right"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 28
+theme_override_constants/separation = 21
 
 [node name="BasicSlot" parent="Layout/Right/Slots" instance=ExtResource("2_slot")]
 unique_name_in_owner = true
@@ -85,26 +110,26 @@ icon = ExtResource("icon_movement")
 ready_sound = ExtResource("snd_ability_ready")
 
 [node name="HealthBar" type="Control" parent="Layout/Right"]
-custom_minimum_size = Vector2(400, 36)
+custom_minimum_size = Vector2(300.0, 27.0)
 layout_mode = 2
 mouse_filter = 2
 
 [node name="Empty" type="TextureRect" parent="Layout/Right/HealthBar"]
 layout_mode = 0
-offset_left = -6.0
-offset_top = -2.0
-offset_right = 418.0
-offset_bottom = 38.0
+offset_left = -4.5
+offset_top = -1.5
+offset_right = 313.5
+offset_bottom = 28.5
 mouse_filter = 2
 texture = ExtResource("health_empty")
 expand_mode = 1
 
 [node name="FillArea" type="Control" parent="Layout/Right/HealthBar"]
 layout_mode = 0
-offset_left = 3.0
-offset_top = 7.0
-offset_right = 397.0
-offset_bottom = 29.0
+offset_left = 2.25
+offset_top = 5.25
+offset_right = 297.75
+offset_bottom = 21.75
 mouse_filter = 2
 
 [node name="HealthFill" type="Control" parent="Layout/Right/HealthBar/FillArea"]
@@ -120,18 +145,18 @@ mouse_filter = 2
 layout_mode = 0
 offset_left = 0.0
 offset_top = 0.0
-offset_right = 394.0
-offset_bottom = 22.0
+offset_right = 295.5
+offset_bottom = 16.5
 mouse_filter = 2
 texture = ExtResource("health_fill")
 expand_mode = 1
 
 [node name="Gem" type="TextureRect" parent="Layout/Right/HealthBar"]
 layout_mode = 0
-offset_left = 388.0
-offset_top = 6.0
-offset_right = 412.0
-offset_bottom = 30.0
+offset_left = 291.0
+offset_top = 4.5
+offset_right = 309.0
+offset_bottom = 22.5
 mouse_filter = 2
 texture = ExtResource("health_gem")
 expand_mode = 1
@@ -142,11 +167,12 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 10.0
+offset_bottom = -4.0
 mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0.07, 0.1, 0.2, 1)
-theme_override_constants/outline_size = 5
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("font")
-theme_override_font_sizes/font_size = 16
-text = "100 / 100"
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+text = "300 / 300"
+vertical_alignment = 2

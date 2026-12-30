@@ -77,6 +77,16 @@ func is_active() -> bool:
 	return false
 
 
+## True if the ability moves the user, so it can't be used while stuck.
+func needs_movement() -> bool:
+	return false
+
+
+## Called when a status effect stops the user from moving.
+func interrupt_movement() -> void:
+	pass
+
+
 ## Share of normal move speed available while active, from 0 to 1.
 func get_move_multiplier() -> float:
 	return 1.0

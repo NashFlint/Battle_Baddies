@@ -40,6 +40,7 @@ var _previous_buttons := 0
 var _correction := Vector3.ZERO
 
 @onready var health: Health = $Health
+@onready var status: StatusEffects = $StatusEffects
 @onready var _visual: Node3D = $Visual
 
 
@@ -71,11 +72,17 @@ func read_input() -> PlayerInput:
 
 ## Moves the player and its attacks forward by one step.
 func simulate(input: PlayerInput, delta: float) -> void:
+	if status.blocks_movement():
+		for ability: Ability in abilities.values():
+			ability.interrupt_movement()
 	_handle_ability_input(input)
 	if _active_ability and _active_ability.controls_movement():
 		velocity = Vector3.ZERO
 	else:
-		_move(input.move, delta)
+		if status.is_pulled():
+			_be_pulled(delta)
+		else:
+			_move(Vector2.ZERO if status.is_stuck() else input.move, delta)
 		if _active_ability == null:
 			_handle_attack_input(input)
 		if _active_ability == null or not _active_ability.locks_facing():
@@ -85,6 +92,7 @@ func simulate(input: PlayerInput, delta: float) -> void:
 	basic_attack.tick(delta)
 	for ability: Ability in abilities.values():
 		ability.tick(delta)
+	status.tick(delta)
 
 
 ## Tells abilities when their button is pressed and let go.
@@ -100,6 +108,8 @@ func _handle_ability_input(input: PlayerInput) -> void:
 
 	for action in abilities:
 		var ability := abilities[action]
+		if ability.needs_movement() and status.blocks_movement():
+			continue
 		if _is_new_press(input, action) and ability.is_off_cooldown():
 			basic_attack.cancel()
 			_active_ability = ability
@@ -138,6 +148,14 @@ func _move(direction: Vector2, delta: float) -> void:
 		_keep_apart(before)
 
 
+func _be_pulled(delta: float) -> void:
+	velocity = Vector3.ZERO
+	var before := global_position
+	status.move_user(delta)
+	if opponent:
+		_keep_apart(before)
+
+
 ## Stops the player from walking into its opponent. If they already overlap, it
 ## only stops them from getting closer.
 func _keep_apart(before: Vector3) -> void:
@@ -164,11 +182,12 @@ func get_state() -> PackedFloat32Array:
 	values.append_array(basic_attack.get_state())
 	for ability: Ability in abilities.values():
 		values.append_array(ability.get_state())
+	values.append_array(status.get_state())
 	return values
 
 
 func get_state_size() -> int:
-	var size := BODY_STATE_SIZE + basic_attack.state_size
+	var size := BODY_STATE_SIZE + basic_attack.state_size + StatusEffects.STATE_SIZE
 	for ability: Ability in abilities.values():
 		size += ability.state_size
 	return size
@@ -197,6 +216,7 @@ func set_state(values: PackedFloat32Array, show_changes: bool = false) -> void:
 			part.show_state(part_values)
 		else:
 			part.set_state(part_values)
+	status.set_state(values.slice(from))
 
 
 ## Makes the attack areas on the ground match the current state.
@@ -206,8 +226,10 @@ func refresh_displays() -> void:
 		ability.refresh_display()
 
 
-## Changes the look of all attacks to that of an opponent.
-func set_as_opponent(color: Color) -> void:
+## Changes the look of all attacks to that of an opponent. What happens to them is
+## shown in this player's color instead.
+func set_as_opponent(color: Color, own_color: Color) -> void:
+	status.set_color(own_color)
 	basic_attack.set_color(color)
 	for ability: Ability in abilities.values():
 		ability.set_as_opponent(color)

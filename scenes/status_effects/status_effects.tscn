@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/components/status_effects.gd" id="1_status"]
+[ext_resource type="Script" path="res://scripts/attacks/attack_area_display.gd" id="2_display"]
+[ext_resource type="AudioStream" path="res://assets/audio/stuck.tres" id="3_stuck"]
+[ext_resource type="AudioStream" path="res://assets/audio/pull.tres" id="4_pull"]
+
+[node name="StatusEffects" type="Node3D"]
+script = ExtResource("1_status")
+stuck_sound = ExtResource("3_stuck")
+pull_sound = ExtResource("4_pull")
+
+[node name="StuckRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+script = ExtResource("2_display")
